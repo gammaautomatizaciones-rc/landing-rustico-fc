@@ -1,4 +1,10 @@
 // Tarjetas de la portada: próximo partido, último partido y tira de fotos nuevas. Todo sale de la API; si algo falla, esa tarjeta no se arma.
+// Balance de la temporada (lo usa el escudo de la portada).
+Partidos.record = function () {
+  var r = { g: 0, e: 0, p: 0 };
+  Partidos.lista.filter(Partidos.propio).forEach(function (x) { r[Partidos.resultado(x)]++; });
+  return r;
+};
 var Inicio = {
   ir: function (c, h) { c.addEventListener("click", function (e) { if (!e.target.closest(".mini-b")) location.hash = h; }); return c; },
   proximo: function (j) {
