@@ -52,3 +52,12 @@
 @media (max-width:899px){.tab:not([aria-current]) span:not(.ic){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.tab[aria-current]{flex:2.2}}
 /* Celular: solo los dos botones de equipo y la cancha; el resto va dentro de Editar partido (solo admin). */
 @media (max-width:899px){.eq-top,.eq-r2{display:contents}.eq-r1,.eq-meta,.eq-chip,.eq-bar{display:none}.eq-top .mini-b.editar{position:absolute;right:16px;bottom:16px;z-index:4;background:rgba(24,24,24,.92);border:1px solid var(--line)}}
+/* Compu: Partidos y Perfil usan el ancho en vez de apilar. */
+@media (min-width:900px){
+  #v-partidos.on{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px;align-content:start}
+  #v-partidos>*{grid-column:1/-1}#v-partidos>.partido{grid-column:auto;margin-bottom:10px}
+  #v-partidos .resumen{grid-template-columns:repeat(6,minmax(0,1fr));margin-bottom:12px}
+  #v-partidos .stat{padding:8px 4px}#v-partidos .stat b{font-size:1.3rem}
+  #v-perfil.on{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 20px;align-content:start;--w:1100px}
+  #v-perfil>.tit{grid-column:1/-1}#v-perfil>.perfil-card,#v-perfil>.adm-panel{align-self:start;margin-bottom:12px;max-height:calc(100dvh - 130px);overflow-y:auto}
+}
