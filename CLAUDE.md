@@ -36,3 +36,8 @@ ombre.js (cartel de apodo), upload.js; estilos ase.css, eed.css, sheet.css.
 
 ## v6 (10/12/2026): sin scroll en Equipos/Jugadores
 Layout en compacto.css (carga despues de sidebar.css). Equipos: celular = botones Equipo de X · n/tope + cancha (container query); todo lo demas en Editar partido (hoja). Compu: cancha izq + panel anotados der. Jugadores: grilla densa, ficha en hoja/panel. Partidos y Perfil en grilla en compu. Rollback front: git revert de 29a46dc..HEAD (previo 29a46dc). Worker sin cambios (f72ba0cd, rollback 25b7283b).
+
+## v7 (10/12/2026): puntajes por partido
+- Solo el admin y el estadistico (jugador con ficha reclamada, autorizado por el admin desde Perfil > Panel admin; tabla estadisticos) cargan resultados y puntajes 1-10 (pasos de 0,5); todos los ven. Tabla puntos(partido_id, slug, pt), resultados.figura (manual; si no, el de mayor puntaje). Permiso validado en el Worker (puede() en api/lib.js; header x-dev). Rutas GET/POST /pt. Front: stats.js, planilla.js, imagen.js (PNG 1080x1350 para el grupo, solo estadistico/admin), stats.css.
+- Worker b704bd32 (rollback f72ba0cd; las tablas nuevas quedan inertes). Front: git revert de f84ff6f.
+- Goles/asistencias/tarjetas: no implementados (pedidos como opcionales, fuera de la pantalla principal).

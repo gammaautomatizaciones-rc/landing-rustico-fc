@@ -13,4 +13,4 @@
 .pl-v{min-width:3.2ch;text-align:center;font-size:1.4rem}
 .pl-b,.pl-star{min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--txt);font-size:1.4rem;font-weight:800;display:grid;place-items:center}
 .pl-b.sec{color:var(--mute);font-size:1.2rem}
-.pl-star{color:var(--mute)}.pl-star.on{color:var(--gold);border-color:var(--gold)}
+.pl-star{color:var(--mute)}.pl-star.on{color:var(--gold);border-color:var(--gold)}.pl-n{font-size:.95rem}@media (max-width:480px){.pl-fila .av{display:none}}
