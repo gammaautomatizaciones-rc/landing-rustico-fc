@@ -3,7 +3,7 @@ import { J, clean, puede } from "./lib.js";
 const L = (s, n) => clean(s).slice(0, n);
 const gol = (v) => { const n = Math.floor(+v); return n >= 0 && n <= 99 ? n : null; };
 export async function listRes(env) {
-  const r = await env.DB.prepare("SELECT id, fecha, local, rival, gf, gc, lugar, notas, figura FROM resultados ORDER BY id DESC LIMIT 300").all();
+  const r = await env.DB.prepare("SELECT id, fecha, local, rival, gf, gc, lugar, notas, figura, nomina FROM resultados ORDER BY id DESC LIMIT 300").all();
   return J({ partidos: r.results });
 }
 export async function adminRes(env, req) {

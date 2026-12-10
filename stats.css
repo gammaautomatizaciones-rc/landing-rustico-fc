@@ -4,13 +4,23 @@
 .perfil .temp{color:var(--gold);font-weight:700;font-size:1rem;margin-top:6px}
 .partido .mini-b{min-height:44px;margin-left:8px}
 .planilla{display:flex;flex-direction:column;gap:10px}
+.sheet:has(.planilla){max-width:1060px}
 .pl-cab{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
 .pl-cab strong{flex:1 1 100%;font-size:1.1rem}
-.pl-filas{display:flex;flex-direction:column;gap:6px}
-.pl-fila{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 8px;min-height:56px}
-.pl-fila .av{width:36px;height:36px;flex:none;border-radius:50%;object-fit:cover}
-.pl-n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:1rem}
-.pl-v{min-width:3.2ch;text-align:center;font-size:1.4rem}
-.pl-b,.pl-star{min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--txt);font-size:1.4rem;font-weight:800;display:grid;place-items:center}
-.pl-b.sec{color:var(--mute);font-size:1.2rem}
-.pl-star{color:var(--mute)}.pl-star.on{color:var(--gold);border-color:var(--gold)}.pl-n{font-size:.95rem}@media (max-width:480px){.pl-fila .av{display:none}}
+.pl-filas{display:grid;grid-template-columns:1fr;gap:8px}
+.pl-eq{grid-column:1/-1;margin:6px 0 0;font-size:.9rem;text-transform:uppercase;letter-spacing:.06em;color:var(--red)}
+.pl-fila{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.pl-nom{display:flex;align-items:center;gap:8px;min-height:44px}
+.pl-n{flex:1;min-width:0;font-size:1rem;font-weight:700;line-height:1.2}
+.pl-v{min-width:3.2ch;text-align:center;font-size:1.3rem}
+.pl-nums{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.pl-c,.pl-chip{min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--txt);font-size:1rem;font-weight:800}
+.pl-c.on,.pl-chip.on{background:var(--red);border-color:var(--red);color:#fff}
+.pl-c:disabled{opacity:.35}
+.pl-chips{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.pl-chip{min-height:48px;padding:0 8px}
+.pl-acc{display:flex;gap:8px}
+.pl-star{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--mute);display:grid;place-items:center}
+.pl-star.on{color:var(--gold);border-color:var(--gold)}
+.pl-save{position:sticky;bottom:0;box-shadow:0 -10px 14px var(--bg)}
+@media (min-width:760px){.pl-filas{grid-template-columns:1fr 1fr}.pl-nums{grid-template-columns:repeat(11,1fr)}.pl-chips{grid-template-columns:repeat(4,1fr)}}

@@ -23,7 +23,8 @@ export async function listE(env, u) {
   const v = [a.n, a.c, a.e, a.q, [...(p.titulo + "|" + p.fecha + "|" + p.lugar + "|" + p.n1 + "|" + p.n2 + "|" + p.tope)].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 1000003, 7)].join(".");
   if (u.searchParams.get("v") === v) return J({ same: true, v });
   const rs = (await env.DB.prepare("SELECT rowid id, apodo nick, equipo, pos, slot, adm, device_id d FROM equipos ORDER BY creado, rowid").all()).results;
-  return J({ v, tope: p.tope, form: form(p.tope), partido: p, anotados: rs.map((x) => ({ id: x.id, nick: x.nick, equipo: x.equipo, pos: x.pos, slot: x.slot, adm: x.adm, mine: x.d === dev })) });
+  const ult = ((await env.DB.prepare("SELECT ult FROM partido_proximo WHERE id=1").first()) || {}).ult || "";
+  return J({ v, ult, tope: p.tope, form: form(p.tope), partido: p, anotados: rs.map((x) => ({ id: x.id, nick: x.nick, equipo: x.equipo, pos: x.pos, slot: x.slot, adm: x.adm, mine: x.d === dev })) });
 }
 
 async function cupo(env, equipo, dev) {
@@ -63,7 +64,12 @@ export async function salir(env, u) {
 export async function adminE(env, req) {
   if (!(await isAdmin(req))) return J({ error: "no autorizado" }, 401);
   const b = await req.json(), id = +b.id;
-  if (b.accion === "reiniciar") await env.DB.prepare("DELETE FROM equipos").run();
+  if (b.accion === "reiniciar") {
+    // Al cerrar el partido se guarda quienes estaban anotados (ult), para armar la nomina del resultado sin marcar de nuevo.
+    const c = await cfg(env), a = (await env.DB.prepare("SELECT apodo n, equipo e FROM equipos").all()).results;
+    if (a.length) await env.DB.prepare("INSERT INTO partido_proximo(id,titulo,ult) VALUES(1,?,?) ON CONFLICT(id) DO UPDATE SET ult=excluded.ult").bind(c.titulo, JSON.stringify({ n1: c.n1, n2: c.n2, a })).run();
+    await env.DB.prepare("DELETE FROM equipos").run();
+  }
   else if (b.accion === "pos" && id && POS.includes(b.pos)) {
     const row = await env.DB.prepare("SELECT equipo FROM equipos WHERE rowid=?").bind(id).first();
     if (!row) return J({ error: "no existe" }, 404);
