@@ -16,3 +16,6 @@ CREATE TABLE IF NOT EXISTS resultados(id INTEGER PRIMARY KEY AUTOINCREMENT,fecha
 INSERT INTO resultados(rival,gf,gc,creado) SELECT 'Nottingham',9,0,0 WHERE NOT EXISTS(SELECT 1 FROM resultados);
 INSERT INTO resultados(rival,gf,gc,creado) SELECT 'Joel',20,0,0 WHERE (SELECT COUNT(*) FROM resultados)=1;
 INSERT INTO resultados(rival,gf,gc,creado) SELECT 'Falta Envido',3,19,0 WHERE (SELECT COUNT(*) FROM resultados)=2;
+ALTER TABLE equipos ADD COLUMN pos TEXT NOT NULL DEFAULT 'Medio';
+ALTER TABLE equipos ADD COLUMN slot INTEGER NOT NULL DEFAULT 0;
+CREATE UNIQUE INDEX IF NOT EXISTS ie_lugar ON equipos(equipo,pos,slot);
