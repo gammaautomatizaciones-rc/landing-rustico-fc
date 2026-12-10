@@ -33,3 +33,6 @@ ombre.js (cartel de apodo), upload.js; estilos ase.css, eed.css, sheet.css.
 - Front: push.js (boton en Perfil; iPhone solo con la app instalada), sw-push.js (lo carga sw.js, rfc-v5), deep.js (enlaces #/vista?c=&f=&j= que abren el post exacto).
 - Inicio: portada (inicio-tarjetas.js, responder.js, v-inicio.js). Menu lateral en compu >= 900 px: sidebar.css + main.js (misma lista de items). Perfil > Soy admin: admin-clave.js (valida contra GET /ja).
 - Worker f72ba0cd (actual); rollback: 25b7283b (antes de los avisos), antes 6a7d3fc1.
+
+## v6 (10/12/2026): sin scroll en Equipos/Jugadores
+Layout en compacto.css (carga despues de sidebar.css). Equipos: celular = botones Equipo de X · n/tope + cancha (container query); todo lo demas en Editar partido (hoja). Compu: cancha izq + panel anotados der. Jugadores: grilla densa, ficha en hoja/panel. Partidos y Perfil en grilla en compu. Rollback front: git revert de 29a46dc..HEAD (previo 29a46dc). Worker sin cambios (f72ba0cd, rollback 25b7283b).
