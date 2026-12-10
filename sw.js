@@ -1,6 +1,6 @@
 // Service worker minimo: primero la red (la pagina siempre se actualiza sola), y si no hay conexion sirve la copia guardada.
 // Subir VERSION fuerza limpiar copias viejas. Las llamadas a la API (otro origen) no pasan por aca.
-var VERSION = "rfc-v4";
+var VERSION = "rfc-v5";
 importScripts("sw-push.js");
 self.addEventListener("install", function () { self.skipWaiting(); });
 self.addEventListener("activate", function (e) {

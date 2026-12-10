@@ -1,0 +1,34 @@
+/* Compu (>= 900 px): la barra de abajo pasa a ser un menú lateral fijo. En celular todo esto queda oculto y no cambia nada. */
+.tab-perfil,.side-pie{display:none}
+@media (min-width:900px){
+  #app{max-width:none;display:grid;grid-template-columns:240px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);box-shadow:none}
+  .top{grid-column:1;grid-row:1;height:auto;padding:22px 18px 10px;background:#111;border-bottom:0;border-right:1px solid var(--line)}
+  .top img{width:44px;height:44px}.marca{font-size:1.3rem}.perfil-btn{display:none}
+  .tabs{grid-column:1;grid-row:2;flex-direction:column;justify-content:flex-start;gap:4px;padding:10px 12px 14px;border-top:0;border-right:1px solid var(--line);overflow-y:auto}
+  .tab{flex:none;flex-direction:row;justify-content:flex-start;gap:14px;min-height:48px;padding:0 14px;border-radius:12px;font-size:1rem;position:relative}
+  .tab:hover{background:#1c1c1c;color:var(--txt)}.tab[aria-current]{background:rgba(200,16,46,.15);color:#fff}
+  .tab[aria-current]::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:3px;background:var(--red)}
+  .tab:focus-visible,.side-user:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  .tab-perfil{display:flex}
+  .side-pie{display:flex;flex-direction:column;gap:10px;margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
+  .side-user{display:flex;align-items:center;gap:10px;min-height:48px;padding:4px 8px;border-radius:12px;color:var(--txt);text-decoration:none}
+  .side-user:hover{background:#1c1c1c}.side-q{display:flex;flex-direction:column;min-width:0;line-height:1.2}
+  .side-q b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.side-q small{color:var(--mute);font-size:.8rem}
+  .vistas{grid-column:2;grid-row:1/3}
+  .vista{padding:28px max(28px,calc((100% - var(--w,720px))/2)) 48px}
+  #v-equipos,#v-jugadores,#v-fotos,#v-partidos,#v-perfil{--w:960px}
+  #v-inicio.on{display:grid;grid-template-columns:minmax(0,680px);justify-content:center;align-content:start}
+  #v-inicio>*{grid-column:1}
+  .toast{bottom:32px}
+}
+@media (min-width:900px) and (max-width:1099px){
+  #app{grid-template-columns:76px minmax(0,1fr)}
+  .top{padding:18px 0 8px;justify-content:center}.marca{display:none}
+  .tabs{padding:10px 8px;align-items:center}.tab{width:56px;padding:0;justify-content:center}
+  .tab span,.side-q{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .side-user{padding:4px}.side-pie .btn{display:none}
+}
+@media (min-width:1280px){
+  #v-inicio.on{grid-template-columns:minmax(0,680px) 340px;column-gap:28px}
+  #v-inicio>.port{grid-column:2;grid-row:1/span 6;align-self:start;position:sticky;top:0}
+}

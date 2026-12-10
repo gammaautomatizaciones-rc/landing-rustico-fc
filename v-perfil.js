@@ -19,6 +19,6 @@ Views.perfil = {
     c.append(fb, Push.boton());
     var ins = Instalar.boton(), cf = RFC.el("div", "perfil-card conf");
     if (RFC.adm()) box.appendChild(AdminPanel.nodo());
-    if (ins) { cf.append(RFC.el("h3", null, "Configuración"), ins); box.appendChild(cf); }
+    if (ins || !RFC.adm()) { cf.appendChild(RFC.el("h3", null, "Configuración")); if (ins) cf.appendChild(ins); if (!RFC.adm()) cf.appendChild(AdminClave.boton()); box.appendChild(cf); }
   },
 };
