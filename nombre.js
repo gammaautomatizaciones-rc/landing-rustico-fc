@@ -2,7 +2,7 @@
 var Nombre = (function () {
   var root, inp, err, go, titulo, cancelar, abierto = false, cambio = false;
   function ok(n) {
-    RFC.ls("rfc_nick", n); abierto = false; root.classList.remove("on");
+    RFC.ls("rfc_nick", n); Frases.asignar(n); abierto = false; root.classList.remove("on");
     setTimeout(function () { root.hidden = true; }, 200);
     document.body.classList.remove("bloq"); pintaPerfil();
     if (cambio) RFC.toast("Ahora sos " + n); cambio = false;
@@ -33,10 +33,10 @@ var Nombre = (function () {
     cancelar.addEventListener("click", function () { abierto = false; cambio = false; root.classList.remove("on"); root.hidden = true; document.body.classList.remove("bloq"); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && abierto && cambio) cancelar.click(); });
     document.getElementById("perfil-btn").addEventListener("click", function () {
-      if (RFC.adm()) RFC.toast("Entraste como Milei (admin)"); else mostrar(true);
+      location.hash = "#/perfil";
     });
     pintaPerfil();
     if (!RFC.nick()) mostrar(false);
   }
-  return { init: init };
+  return { init: init, mostrar: mostrar };
 })();

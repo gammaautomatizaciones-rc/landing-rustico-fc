@@ -1,5 +1,6 @@
 import { J, H, KINDS, okDev, clean, sha, isAdmin, ipHash, okScope } from "./lib.js";
 import { claimNick } from "./nick.js";
+import { listE, anotar, salir, adminE } from "./equipos.js";
 import { listP, addP, getImg, delP } from "./fotos.js";
 
 export default {
@@ -11,6 +12,10 @@ export default {
       if (p === "/c" && req.method === "POST") return add(env, req);
       if (p === "/r" && req.method === "POST") return react(env, req);
       if (p === "/n" && req.method === "POST") return nick(env, req);
+      if (p === "/e" && req.method === "GET") return listE(env, u);
+      if (p === "/e" && req.method === "POST") return anotar(env, req);
+      if (p === "/e" && req.method === "DELETE") return salir(env, u);
+      if (p === "/ea" && req.method === "POST") return adminE(env, req);
       if (m && req.method === "DELETE") return del(env, req, +m[1]);
       if (p === "/p" && req.method === "GET") return listP(env);
       if (p === "/p" && req.method === "POST") return addP(env, req);

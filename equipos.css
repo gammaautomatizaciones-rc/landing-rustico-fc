@@ -1,0 +1,25 @@
+/* Equipos: dos tarjetas lado a lado, anotados con animacion, aviso del equipo que falta. */
+.eq-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.eq{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.eq1{border-top:4px solid var(--red)}
+.eq2{background:#050505;border-top:4px solid #fff}
+.eq h3{display:flex;justify-content:space-between;align-items:center;font-size:1.05rem;font-weight:900}
+.cnt{font-size:.95rem;background:var(--card2);border-radius:999px;padding:2px 10px}
+.cnt.lleno{background:var(--red);color:#fff}
+.eq-lista{list-style:none;display:flex;flex-direction:column;gap:6px;min-height:60px;flex:1}
+.eq-fila{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:44px;font-size:1rem;transition:opacity .25s,transform .25s}
+.eq-fila .who-n{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.eq-fila.yo b{color:var(--red)}
+.eq-fila.entra{animation:entra .35s var(--ease,ease)}
+.eq-fila.sale{opacity:0;transform:translateX(-12px)}
+.falta{text-align:center;font-weight:700;margin:4px 0 10px;color:var(--mute)}
+.falta.hay{color:#fff;background:var(--red);border-radius:12px;padding:10px;animation:pop .4s}
+.eq .btn{width:100%;padding:0 8px}
+.eq-edit{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.eq-edit input{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:#fff;padding:0 12px;font-size:1rem}
+.eq-adm{display:flex;gap:4px;margin-left:auto}
+.mini-b{min-height:44px;min-width:44px;border:0;border-radius:10px;background:var(--card2);color:#fff;font-size:.95rem;font-weight:700}
+.mini-b.rojo{color:#ff6b7f}
+.mini-b.ancho{width:100%}.conf{margin-top:12px}
+.conf h3{font-size:1.1rem}
+.ayuda-inst{padding:8px 4px;font-size:1.05rem;line-height:1.5}

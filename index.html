@@ -15,9 +15,15 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="apple-touch-icon" href="img/favicon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Rústico">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="stylesheet" href="base.css">
 <link rel="stylesheet" href="feed.css">
 <link rel="stylesheet" href="sheet.css">
+<link rel="stylesheet" href="equipos.css">
 </head>
 <body>
 <div id="app">
@@ -31,6 +37,8 @@
     <section class="vista" id="v-jugadores" aria-label="Jugadores"></section>
     <section class="vista" id="v-fotos" aria-label="Fotos"></section>
     <section class="vista" id="v-vestuario" aria-label="Vestuario"></section>
+    <section class="vista" id="v-equipos" aria-label="Equipos"></section>
+    <section class="vista" id="v-perfil" aria-label="Perfil"></section>
     <div id="fab-box"></div>
   </main>
   <nav class="tabs" id="tabs" aria-label="Secciones"></nav>
@@ -59,12 +67,17 @@
 <script src="reacts.js"></script>
 <script src="thread.js"></script>
 <script src="sheet.js"></script>
+<script src="frases.js"></script>
 <script src="nombre.js"></script>
 <script src="v-partidos.js"></script>
 <script src="v-jugadores.js"></script>
 <script src="upload.js"></script>
 <script src="v-fotos.js"></script>
 <script src="v-vestuario.js"></script>
+<script src="equipos-admin.js"></script>
+<script src="v-equipos.js"></script>
+<script src="instalar.js"></script>
+<script src="v-perfil.js"></script>
 <script src="v-inicio.js"></script>
 <script src="main.js"></script>
 </body>
