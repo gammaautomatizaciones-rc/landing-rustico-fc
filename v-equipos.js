@@ -13,9 +13,9 @@ var Equipos = (function () {
   }
   function accion(p) { return p.then(function () { return pedir(true); }, function (e) { RFC.toast(RFC.msg(e)); return pedir(true); }); }
   function tarjeta(n) {
-    var c = RFC.el("section", "eq eq" + n), h = RFC.el("h3", null, "Equipo " + n), cnt = RFC.el("span", "cnt"), ul = RFC.el("ul", "eq-lista"), b = RFC.el("button", "btn");
-    h.appendChild(cnt); b.type = "button"; c.append(h, ul, b);
-    nodos[n] = { cnt: cnt, ul: ul, b: b, filas: {} }; return c;
+    var c = RFC.el("section", "eq eq" + n), tn = RFC.el("span", "eq-nom", "Equipo " + n), h = RFC.el("h3", null), cnt = RFC.el("span", "cnt"), ul = RFC.el("ul", "eq-lista"), b = RFC.el("button", "btn");
+    h.append(tn, cnt); b.type = "button"; c.append(h, ul, b);
+    nodos[n] = { nom: tn, cnt: cnt, ul: ul, b: b, filas: {} }; return c;
   }
   function fila(x) {
     var li = RFC.el("li", "eq-fila entra"); li.append(RFC.avatar(x.nick, "chica"), RFC.who(x.nick, x.adm));
@@ -30,11 +30,11 @@ var Equipos = (function () {
     var meta = [data.partido.fecha, data.partido.lugar].filter(Boolean).join(" · ");
     if (meta) cab.appendChild(RFC.el("p", "mute", meta));
     if (RFC.adm() && window.EquiposAdmin) cab.appendChild(EquiposAdmin.cab(data.partido, accion));
-    falta.textContent = c[1] === c[2] ? "Equipos parejos" : "Faltan: Equipo " + (c[1] < c[2] ? 1 : 2);
+    falta.textContent = c[1] === c[2] ? "Equipos parejos" : "Faltan: " + (c[1] < c[2] ? data.partido.n1 : data.partido.n2);
     falta.className = "falta" + (c[1] === c[2] ? "" : " hay");
     [1, 2].forEach(function (n) {
       var t = nodos[n], ids = {};
-      t.cnt.textContent = c[n] + "/" + data.tope; t.cnt.classList.toggle("lleno", c[n] >= data.tope);
+      t.nom.textContent = data.partido["n" + n]; t.cnt.textContent = c[n] + "/" + data.tope; t.cnt.classList.toggle("lleno", c[n] >= data.tope);
       data.anotados.filter(function (x) { return x.equipo === n; }).forEach(function (x) {
         var k = x.id + ":" + x.nick; ids[k] = 1;
         if (!t.filas[k]) { t.filas[k] = fila(x); t.ul.appendChild(t.filas[k]); }

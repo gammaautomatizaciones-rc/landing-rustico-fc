@@ -4,6 +4,7 @@ import { listE, anotar, salir, adminE } from "./equipos.js";
 import { listPf, addPf } from "./perfiles.js";
 import { listJ, reclamar, editar, fotoJ } from "./jugadores.js";
 import { listA, adminJ } from "./jadmin.js";
+import { listRes, adminRes } from "./resultados.js";
 import { listP, addP, getImg, delP } from "./fotos.js";
 
 export default {
@@ -19,6 +20,8 @@ export default {
       if (p === "/e" && req.method === "POST") return anotar(env, req);
       if (p === "/e" && req.method === "DELETE") return salir(env, u);
       if (p === "/ea" && req.method === "POST") return adminE(env, req);
+      if (p === "/rs" && req.method === "GET") return listRes(env);
+      if (p === "/rs" && req.method === "POST") return adminRes(env, req);
       if (p === "/pf" && req.method === "GET") return listPf(env);
       if (p === "/pf" && req.method === "POST") return addPf(env, req);
       if (p === "/j" && req.method === "GET") return listJ(env, u);

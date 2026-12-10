@@ -34,3 +34,5 @@ img.av{object-fit:cover}
 .ficha input,.ficha textarea{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:#fff;padding:10px 12px;font-size:1rem;font-family:inherit}
 .adm-fila{display:flex;flex-direction:column;gap:6px;width:100%;border-top:1px solid var(--line);padding:10px 0}
 .adm-panel{align-items:stretch;text-align:left}
+.eq-nom{font-size:inherit}
+.campo{display:flex;flex-direction:column;gap:4px;font-size:.95rem}.campo input{min-height:44px}.btn.rojo{color:#ff6b6b}.partido .mini-b{grid-column:1/-1;justify-self:end}

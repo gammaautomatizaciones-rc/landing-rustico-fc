@@ -1,10 +1,10 @@
-﻿// EDITAR ACÁ: plantel y resultados. El resto de la página se arma solo.
+// EDITAR ACÁ: plantel y resultados. El resto de la página se arma solo.
 // Los slugs deben coincidir con la lista SLUGS de api/worker.js (los perfiles tienen comentarios).
 const API_URL = "https://rustico-fc-api.gammasg.workers.dev";
 
 // foto: ruta en img/ (o null = silueta de camiseta). Para sumar un jugador, agregar una línea.
 const PLANTEL = [
-  { slug: "julian", nombre: "Julián", puesto: "Delantero", dorsal: 9, foto: "img/julian.jpg" },
+  { slug: "julian", nombre: "Julián", puesto: "Defensa", dorsal: 4, foto: "img/julian.jpg" },
   { slug: "barre", nombre: "Barre", puesto: "Defensa", foto: "img/barre.jpg" },
   { slug: "nico-perez", nombre: "Nico Pérez", puesto: "Defensa", foto: "img/nico-perez.jpg" },
   { slug: "enzo", nombre: "Enzo", puesto: "Defensa central", foto: "img/enzo.jpg" },
