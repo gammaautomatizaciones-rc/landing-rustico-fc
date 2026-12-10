@@ -16,7 +16,7 @@ const PLANTEL = [
   { slug: "fran", nombre: "Fran", puesto: "Arquero / Defensa", foto: null },
   { slug: "nacho", nombre: "Nacho", puesto: "Defensa", pos2: "Delantero", foto: null },
   { slug: "javier-alderete", nombre: "Javier Alderete", puesto: "Suplente", foto: null },
-  { slug: "lucas-montoya", nombre: "Lucas Montoya", puesto: "Delantero", foto: null },
+  { slug: "lucas-montoya", nombre: "Lucas Montoya", puesto: "Delantero", foto: "img/montoya.jpg" },
   { slug: "matias-leiva", nombre: "Matías Leiva", puesto: "Defensa", foto: null },
   { slug: "nahuel", nombre: "Nahuel", puesto: "A definir", foto: "img/nahuel.jpg" },
   { slug: "nelson-rodriguez", nombre: "Nelson Rodríguez", puesto: "Suplente", foto: null },

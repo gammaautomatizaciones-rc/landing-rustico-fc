@@ -15,7 +15,11 @@ export async function leerImg(req) {
 export const guardar = async (env, b, ct) => { const k = crypto.randomUUID().replaceAll("-", ""); await env.BUCKET.put(k, b, { httpMetadata: { contentType: ct } }); return k; };
 export async function listPf(env) {
   const r = await env.DB.prepare("SELECT COALESCE((SELECT nick FROM apodos WHERE device=p.device_id), p.nick) nick, p.k FROM perfiles p").all();
-  return J({ fotos: Object.fromEntries(r.results.map((x) => [x.nick.toLowerCase(), x.k])) });
+  const fotos = Object.fromEntries(r.results.map((x) => [x.nick.toLowerCase(), x.k]));
+  // Una sola foto por persona: si es dueño aprobado de una ficha, su avatar es la foto de la ficha.
+  const d = await env.DB.prepare("SELECT a.nick, f.k FROM reclamos r JOIN fichas f ON f.slug=r.slug AND f.k IS NOT NULL JOIN apodos a ON a.device=r.device_id WHERE r.estado='aprobado'").all();
+  for (const x of d.results) fotos[x.nick.toLowerCase()] = x.k;
+  return J({ fotos });
 }
 export async function addPf(env, req) {
   const r = await leerImg(req); if (r.err) return r.err;
@@ -25,6 +29,13 @@ export async function addPf(env, req) {
   const rl = await env.DB.prepare("SELECT SUM(device_id=?) d, SUM(ip=?) i FROM perfiles WHERE creado>?").bind(r.device, ip, now - 600).first();
   if ((rl.d || 0) >= 1 && (await env.DB.prepare("SELECT 1 FROM perfiles WHERE device_id=? AND creado>?").bind(r.device, now - 5).first())) return J({ error: "Esperá unos segundos." }, 429);
   if ((rl.i || 0) >= 15) return J({ error: "Muchas fotos juntas. Esperá unos minutos." }, 429);
+  const own = adm ? null : await env.DB.prepare("SELECT slug FROM reclamos WHERE device_id=? AND estado='aprobado'").bind(r.device).first();
+  if (own) { // dueño de ficha: la foto de perfil ES la de la ficha
+    const o = await env.DB.prepare("SELECT k FROM fichas WHERE slug=?").bind(own.slug).first(), k = await guardar(env, r.b, r.ct);
+    await env.DB.prepare("INSERT INTO fichas(slug,puesto,dorsal,bio,k,actualizado) VALUES(?,'','','',?,?) ON CONFLICT(slug) DO UPDATE SET k=excluded.k,actualizado=excluded.actualizado").bind(own.slug, k, now).run();
+    if (o && o.k) await env.BUCKET.delete(o.k);
+    return J({ k }, 201);
+  }
   const old = await env.DB.prepare("SELECT k FROM perfiles WHERE device_id=?").bind(r.device).first(), k = await guardar(env, r.b, r.ct);
   await env.DB.prepare("INSERT INTO perfiles(device_id,nick,k,ip,creado) VALUES(?,?,?,?,?) ON CONFLICT(device_id) DO UPDATE SET nick=excluded.nick,k=excluded.k,ip=excluded.ip,creado=excluded.creado").bind(r.device, ap.nick, k, ip, now).run();
   if (old) await env.BUCKET.delete(old.k);
