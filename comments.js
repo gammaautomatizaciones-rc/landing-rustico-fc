@@ -1,7 +1,10 @@
-﻿// Hilo de comentarios (vestuario, perfiles y fotos). Todo texto de usuario entra con textContent.
+// Hilo de comentarios (vestuario, perfiles y fotos). Todo texto de usuario entra con textContent.
 var Hilo = (function () {
   var KS = [["like", "\u{1F44D}", "Me gusta"], ["risa", "\u{1F602}", "Que qliao"], ["calienta", "\u{1F975}", "Me calienta"]];
   var mem = null;
+  // Gaston se identifica abriendo una vez el link privado con #admin=...; el token queda en este navegador.
+  try { var m = /[#&]admin=([A-Za-z0-9]+)/.exec(location.hash); if (m) { localStorage.setItem("rfc_adm", m[1]); history.replaceState(null, "", location.pathname + location.search); } } catch (e) {}
+  function adm() { return ls("rfc_adm"); }
   function ls(k, v) {
     try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {}
     return null;
@@ -16,6 +19,7 @@ var Hilo = (function () {
   }
   function api(path, body) {
     var o = body ? { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) } : {};
+    if (adm()) { o.headers = o.headers || {}; o.headers["x-admin"] = adm(); }
     return fetch(API_URL + path, o).then(function (r) {
       return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || "No se pudo."); return j; });
     }, function () { throw new Error("red"); });
@@ -66,10 +70,17 @@ var Hilo = (function () {
   }
   function comentario(c, scope, recargar, esResp) {
     var d = el("div", esResp ? "com resp" : "com");
-    var cab = el("p", "com-cab"); cab.append(el("b", null, c.nick), el("span", null, " · " + hace(c.t)));
+    var cab = el("p", "com-cab"); cab.append(el("b", null, c.nick), el("span", null, (c.adm ? " · Milei · admin" : "") + " · " + hace(c.t)));
     var cuerpo = el("p", "com-txt", c.body);
     var acc = el("div", "com-acc"); acc.appendChild(reacciones(c));
     d.append(cab, cuerpo, acc);
+    if (adm()) {
+      var x = el("button", "link", "Borrar"); x.type = "button";
+      x.addEventListener("click", function () {
+        fetch(API_URL + "/c/" + c.id, { method: "DELETE", headers: { "x-admin-key": adm() } }).then(recargar);
+      });
+      acc.appendChild(x);
+    }
     if (!esResp) {
       var slot = el("div"), r = el("button", "link", "Responder"); r.type = "button";
       r.addEventListener("click", function () {
@@ -80,7 +91,7 @@ var Hilo = (function () {
     }
     return d;
   }
-  return function (box, scope) {
+  var H = function (box, scope) {
     var lista = el("div", "lista"), aviso = el("p", "aviso");
     function cargar() {
       api("/c?scope=" + encodeURIComponent(scope) + "&device=" + device()).then(function (j) {
@@ -97,4 +108,6 @@ var Hilo = (function () {
     box.replaceChildren(formulario(scope, null, cargar), aviso, lista);
     cargar();
   };
+  H.admin = adm; H.device = device;
+  return H;
 })();

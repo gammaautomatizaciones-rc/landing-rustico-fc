@@ -1,4 +1,5 @@
 import { J, H, KINDS, okDev, clean, sha, isAdmin, ipHash, okScope } from "./lib.js";
+import { claimNick } from "./nick.js";
 import { listP, addP, getImg, delP } from "./fotos.js";
 
 export default {
@@ -34,7 +35,7 @@ async function counts(env, ids, dev) {
 async function list(env, u) {
   const sc = u.searchParams.get("scope"), dev = u.searchParams.get("device") || "";
   if (!(await okScope(env, sc))) return J({ error: "jugador inexistente" }, 400);
-  const cs = (await env.DB.prepare("SELECT id, parent_id p, nick, body, created t FROM comments WHERE scope=? ORDER BY id LIMIT 500").bind(sc).all()).results;
+  const cs = (await env.DB.prepare("SELECT id, parent_id p, nick, adm, body, created t FROM comments WHERE scope=? ORDER BY id LIMIT 500").bind(sc).all()).results;
   const c = await counts(env, cs.map((x) => x.id), dev);
   return J({ comments: cs.map((x) => ({ ...x, ...c[x.id] })) });
 }
@@ -53,7 +54,9 @@ async function add(env, req) {
   const ip = await ipHash(req), now = Math.floor(Date.now() / 1000);
   const rl = await env.DB.prepare("SELECT SUM(device=?) d, SUM(ip=?) i FROM comments WHERE created>?").bind(b.device, ip, now - 600).first();
   if ((rl.d || 0) >= 10 || (rl.i || 0) >= 30) return J({ error: "Muchos comentarios juntos. Esperá unos minutos." }, 429);
-  const r = await env.DB.prepare("INSERT INTO comments(scope,parent_id,nick,body,device,ip,created) VALUES(?,?,?,?,?,?,?)").bind(b.scope, parent, nick, body, b.device, ip, now).run();
+  const bad = await claimNick(env, req, nick, b.device);
+  if (bad) return bad;
+  const r = await env.DB.prepare("INSERT INTO comments(scope,parent_id,nick,body,device,ip,created,adm) VALUES(?,?,?,?,?,?,?,?)").bind(b.scope, parent, nick, body, b.device, ip, now, (await isAdmin(req)) ? 1 : 0).run();
   return J({ id: r.meta.last_row_id }, 201);
 }
 

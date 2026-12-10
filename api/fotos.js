@@ -1,4 +1,5 @@
-﻿import { J, okDev, clean, isAdmin, ipHash } from "./lib.js";
+import { claimNick } from "./nick.js";
+import { J, okDev, clean, isAdmin, ipHash } from "./lib.js";
 const MAX = 8 * 1024 * 1024, TOTAL = 300;
 // Tipo por contenido (magic bytes), nunca por extension ni por el content-type que declara el cliente.
 function tipo(b) {
@@ -8,7 +9,7 @@ function tipo(b) {
   return null;
 }
 export async function listP(env) {
-  const r = await env.DB.prepare("SELECT id, k, nick, cap, created t, (SELECT COUNT(*) FROM comments WHERE scope='f'||photos.id) n FROM photos ORDER BY id DESC LIMIT 300").all();
+  const r = await env.DB.prepare("SELECT id, k, nick, adm, cap, created t, (SELECT COUNT(*) FROM comments WHERE scope='f'||photos.id) n FROM photos ORDER BY id DESC LIMIT 300").all();
   return J({ photos: r.results });
 }
 export async function addP(env, req) {
@@ -28,10 +29,12 @@ export async function addP(env, req) {
   if (tot.n >= TOTAL) return J({ error: "La galería está llena por ahora. Avisale a Gastón." }, 409);
   const rl = await env.DB.prepare("SELECT SUM(device=?) d, SUM(ip=?) i FROM photos WHERE created>?").bind(device, ip, now - 600).first();
   if ((rl.d || 0) >= 5 || (rl.i || 0) >= 15) return J({ error: "Muchas fotos juntas. Esperá unos minutos." }, 429);
+  const bad = await claimNick(env, req, nick, device);
+  if (bad) return bad;
   const k = crypto.randomUUID().replaceAll("-", "");
   await env.BUCKET.put(k, bi, { httpMetadata: { contentType: ci } });
   await env.BUCKET.put("t-" + k, bt, { httpMetadata: { contentType: ct } });
-  const r = await env.DB.prepare("INSERT INTO photos(k,nick,cap,device,ip,created) VALUES(?,?,?,?,?,?)").bind(k, nick, cap, device, ip, now).run();
+  const r = await env.DB.prepare("INSERT INTO photos(k,nick,cap,device,ip,created,adm) VALUES(?,?,?,?,?,?,?)").bind(k, nick, cap, device, ip, now, (await isAdmin(req)) ? 1 : 0).run();
   return J({ id: r.meta.last_row_id, k }, 201);
 }
 export async function getImg(env, key) {

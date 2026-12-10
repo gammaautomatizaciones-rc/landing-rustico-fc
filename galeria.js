@@ -1,9 +1,9 @@
-﻿// Galería de fotos: subir (reduce en el celular antes de enviar), grilla de miniaturas y vista en grande con hilo.
+// Galería de fotos: subir (reduce en el celular antes de enviar), grilla de miniaturas y vista en grande con hilo.
 (function () {
   var box = document.getElementById("galeria");
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {} return null; }
-  function device() { return (ls("rfc_dev") || "anon-" + Math.random().toString(16).slice(2, 12)); }
+  function device() { return Hilo.device(); }
   function decodificar(file) {
     if (window.createImageBitmap) return createImageBitmap(file, { imageOrientation: "from-image" });
     return new Promise(function (ok, no) {
@@ -18,9 +18,12 @@
     return new Promise(function (ok) { c.toBlob(ok, "image/jpeg", q); });
   }
   var dlg = document.getElementById("foto-dlg"), grande = document.getElementById("foto-grande");
+  var del = el("button", "link", "Borrar foto"); del.type = "button"; del.hidden = true; document.getElementById("foto-cap").after(del);
   function abrir(f) {
+    del.hidden = !Hilo.admin();
+    del.onclick = function () { fetch(API_URL + "/p/" + f.id, { method: "DELETE", headers: { "x-admin-key": Hilo.admin() } }).then(function () { dlg.close(); cargar(); }); };
     grande.src = API_URL + "/i/" + f.k; grande.alt = f.cap ? "Foto: " + f.cap : "Foto subida por " + f.nick;
-    document.getElementById("foto-cap").textContent = (f.cap ? f.cap + " · " : "") + "por " + f.nick;
+    document.getElementById("foto-cap").textContent = (f.cap ? f.cap + " · " : "") + "por " + f.nick + (f.adm ? " (Milei · admin)" : "");
     Hilo(document.getElementById("hilo-foto"), "f" + f.id);
     dlg.showModal();
   }
@@ -44,7 +47,7 @@
       var fd = new FormData();
       fd.append("img", b[0], "f.jpg"); fd.append("thumb", b[1], "t.jpg");
       fd.append("nick", nick.value); fd.append("cap", cap.value); fd.append("device", device());
-      return fetch(API_URL + "/p", { method: "POST", body: fd }).then(function (r) {
+      return fetch(API_URL + "/p", { method: "POST", body: fd, headers: Hilo.admin() ? { "x-admin": Hilo.admin() } : {} }).then(function (r) {
         return r.json().then(function (j) { if (!r.ok) throw new Error(j.error); });
       }, function () { throw new Error("No pudimos subirla ahora. Probá de nuevo en un rato."); });
     }).then(function () {
