@@ -28,11 +28,11 @@ Views.jugadores = {
   pintar: function () {
     var box = document.getElementById("v-jugadores"), g = RFC.el("div", "grid-j");
     PLANTEL.forEach(function (base, i) {
-      var j = Reclamar.mezcla(base), b = RFC.el("button", "jcard"); b.type = "button"; b.style.animationDelay = i * 30 + "ms";
-      b.append(Jug.foto(j), RFC.el("strong", null, Jug.nombre(j)), RFC.el("span", "puesto", j.puesto + (j.pos2 ? " · " + j.pos2 : "")));
+      var j = Reclamar.mezcla(base), b = RFC.el("button", "jcard" + (j.apodo ? " ap" : "")); b.type = "button"; b.style.animationDelay = i * 30 + "ms";
+      b.append(Jug.foto(j), RFC.el("strong", "jn", j.nombre), RFC.el("span", "ja", j.apodo || ""),RFC.el("span", "puesto", j.puesto + (j.pos2 ? " · " + j.pos2 : "")));
       b.addEventListener("click", function () { Jug.abrir(base); }); g.appendChild(b);
     });
-    box.replaceChildren(RFC.el("h2", "tit", "El plantel"), RFC.el("p", "sub", PLANTEL.length + " amigos, una camiseta. Tocá uno para ver su perfil."), g);
+    box.replaceChildren(RFC.el("h2", "tit", "El plantel · " + PLANTEL.length), g);
   },
   show: function () { this.pintar(); Reclamar.cargar().then(this.pintar.bind(this)).then(Deep.jugador); },
 };

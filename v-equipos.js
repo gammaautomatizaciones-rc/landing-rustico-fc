@@ -1,6 +1,6 @@
-// Equipos: dos tarjetas (Equipo 1 rojo, Equipo 2 negro). Cada uno esta en UN solo equipo. Se actualiza solo (consulta liviana cada 4 s, con version).
+// Equipos: una linea con el partido, la cancha al centro y los anotados (panel a la derecha en compu, cajon desde la barra de abajo en celular). Se actualiza solo (consulta liviana cada 4 s, con version).
 var Equipos = (function () {
-  var cab, falta, cols, cancha, data, ver = "", timer = null, nodos = {};
+  var top, bar, cols, cancha, data, ver = "", timer = null, nodos = {};
   function activo() { return /^#\/equipos/.test(location.hash) && !document.hidden; }
   function pedir(forzar) {
     return RFC.get("/e?device=" + RFC.dev() + (forzar || !ver ? "" : "&v=" + ver)).then(function (j) {
@@ -23,15 +23,18 @@ var Equipos = (function () {
     if (RFC.adm() && window.EquiposAdmin) li.appendChild(EquiposAdmin.fila(x, accion));
     return li;
   }
+  function cabecera(c) {
+    var p = data.partido, r1 = RFC.el("div", "eq-r1"), r2 = RFC.el("div", "eq-r2"), parejo = c[1] === c[2];
+    r1.appendChild(RFC.el("h2", "eq-vs", p.n1 + " vs " + p.n2 + " · " + data.tope + " vs " + data.tope));
+    if (RFC.adm() && window.EquiposAdmin) r1.appendChild(EquiposAdmin.cab(p, accion));
+    r2.append(RFC.el("span", "eq-meta", [p.titulo, p.fecha, p.lugar].filter(Boolean).join(" · ")),
+      RFC.el("span", "eq-chip" + (parejo ? "" : " hay"), parejo ? "Equipos parejos" : "Faltan: " + (c[1] < c[2] ? p.n1 : p.n2)));
+    top.replaceChildren(r1, r2);
+  }
   function pinta() {
     var c = { 1: 0, 2: 0 };
     data.anotados.forEach(function (x) { c[x.equipo]++; });
-    cab.replaceChildren(RFC.el("h2", "tit", data.partido.titulo));
-    var meta = [data.partido.fecha, data.partido.lugar].filter(Boolean).join(" · ");
-    if (meta) cab.appendChild(RFC.el("p", "mute", meta));
-    if (RFC.adm() && window.EquiposAdmin) cab.appendChild(EquiposAdmin.cab(data.partido, accion));
-    falta.textContent = c[1] === c[2] ? "Equipos parejos" : "Faltan: " + (c[1] < c[2] ? data.partido.n1 : data.partido.n2);
-    falta.className = "falta" + (c[1] === c[2] ? "" : " hay");
+    cabecera(c); bar.textContent = "Anotados " + (c[1] + c[2]) + "/" + data.tope * 2;
     Cancha.pinta(cancha, data, accion);
     [1, 2].forEach(function (n) {
       var t = nodos[n], ids = {};
@@ -48,9 +51,10 @@ var Equipos = (function () {
   }
   function show() {
     var box = document.getElementById("v-equipos"); ver = ""; data = null; nodos = {};
-    cab = RFC.el("div", "eq-cab"); falta = RFC.el("p", "falta"); cols = RFC.el("div", "eq-cols"); cancha = RFC.el("div", "cancha-box");
-    cols.append(tarjeta(1), tarjeta(2)); box.replaceChildren(cab, falta, cancha, cols);
-    cab.appendChild(RFC.skeleton(1)); pedir(true).then(bucle);
+    top = RFC.el("div", "eq-top"); cols = RFC.el("div", "eq-cols"); cancha = RFC.el("div", "cancha-box"); bar = RFC.el("button", "eq-bar", "Anotados"); bar.type = "button";
+    bar.addEventListener("click", function () { bar.classList.toggle("abierta", cols.classList.toggle("abierta")); });
+    cols.append(tarjeta(1), tarjeta(2)); box.replaceChildren(top, cancha, bar, cols);
+    top.appendChild(RFC.skeleton(1)); pedir(true).then(bucle);
   }
   document.addEventListener("visibilitychange", function () { if (activo()) pedir().then(bucle); });
   return { show: show };

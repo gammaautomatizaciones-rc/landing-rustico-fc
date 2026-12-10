@@ -28,7 +28,7 @@ var Cancha = (function () {
   }
   function pinta(box, data, accion) {
     var m = data.anotados.filter(function (x) { return x.mine; })[0]; if (m && !elegido) sel = m.equipo - 1;
-    if (!box._n) { box._n = {}; box._t = RFC.el("div", "cancha-tabs"); box._c = RFC.el("div", "campo-j"); box._c.innerHTML = LIN; box.append(box._t, box._c); }
+    if (!box._n) { box._n = {}; box._t = RFC.el("div", "cancha-tabs"); box._c = RFC.el("div", "campo-j"); box._c.innerHTML = LIN; var w = RFC.el("div", "campo-w"); w.appendChild(box._c); box.append(box._t, w); }
     box._t.replaceChildren(); [0, 1].forEach(function (i) {
       var b = RFC.el("button", "btn sec" + (sel === i ? " on" : ""), data.partido["n" + (i + 1)]); b.type = "button";
       b.addEventListener("click", function () { sel = i; elegido = true; pinta(box, data, accion); }); box._t.appendChild(b);
