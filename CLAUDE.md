@@ -28,3 +28,8 @@ ombre.js (cartel de apodo), upload.js; estilos ase.css, eed.css, sheet.css.
 - Equipos: nombres y tope en partido_proximo (n1, n2, tope; default Enzo/Elías/5), editables por el admin desde el encabezado. Cancha con lugares (equipos.pos, equipos.slot; indice unico equipo+pos+slot): se anota tocando el + y quien llega primero se queda el lugar; formacion sugerida segun el tope (form() en api/equipos.js).
 - Resultados: tabla resultados, rutas GET/POST /rs (alta, edicion y baja solo con x-admin); la semilla son los 3 partidos de data.js. Front: v-partidos.js y partidos-admin.js.
 - Worker v4 6a7d3fc1 (rollback: 29da7d87 y antes 0a1f03da). Plantel de 17 (Elias y Mini separados).
+## v5 (10/12): avisos, portada, menu lateral, admin
+- Avisos push estandar (sin servicios de terceros): api/webpush.js (VAPID + cifrado con WebCrypto), api/push.js (rutas POST /ps suscribir, POST /pu desuscribir; tablas push_subs y push_log; tope 30 avisos/dia por dispositivo, 60 s sin repetir mismo autor+post; endpoints solo de los servicios de Chrome, Firefox, Safari y Edge), api/avisos.js (a quien y que). Clave privada = secret VAPID_JWK del Worker (puesta por la API REST de Cloudflare); par completo en credenciales\key_rustico-fc_vapid.md. La publica esta en push.js.
+- Front: push.js (boton en Perfil; iPhone solo con la app instalada), sw-push.js (lo carga sw.js, rfc-v5), deep.js (enlaces #/vista?c=&f=&j= que abren el post exacto).
+- Inicio: portada (inicio-tarjetas.js, responder.js, v-inicio.js). Menu lateral en compu >= 900 px: sidebar.css + main.js (misma lista de items). Perfil > Soy admin: admin-clave.js (valida contra GET /ja).
+- Worker f72ba0cd (actual); rollback: 25b7283b (antes de los avisos), antes 6a7d3fc1.
