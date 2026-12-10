@@ -5,7 +5,7 @@ const dueno = async (env, slug, dev) => !!(dev && await env.DB.prepare("SELECT 1
 export async function listJ(env, u) {
   const dev = u.searchParams.get("device") || "", out = {};
   for (const s of SLUGS) out[s] = {};
-  for (const x of (await env.DB.prepare("SELECT slug,puesto,dorsal,bio,k FROM fichas").all()).results) out[x.slug] = { puesto: x.puesto, dorsal: x.dorsal, bio: x.bio, k: x.k };
+  for (const x of (await env.DB.prepare("SELECT slug,puesto,pos2,dorsal,bio,k FROM fichas").all()).results) out[x.slug] = { puesto: x.puesto, pos2: x.pos2, dorsal: x.dorsal, bio: x.bio, k: x.k };
   for (const x of (await env.DB.prepare("SELECT slug,estado,device_id d FROM reclamos WHERE estado IN ('aprobado','pendiente','rechazado')").all()).results) {
     if (x.estado === "aprobado") { out[x.slug].reclamado = true; if (x.d === dev) out[x.slug].mio = true; } else if (x.d === dev) out[x.slug].estado = x.estado;
   }
@@ -28,10 +28,10 @@ export async function reclamar(env, req) {
 export async function editar(env, req) {
   const b = await req.json(), slug = b.slug;
   if (!SLUGS.has(slug) || !(await dueno(env, slug, b.device))) return J({ error: "No sos el dueño de este jugador." }, 403);
-  const puesto = clean(b.puesto).slice(0, 40), dorsal = clean(b.dorsal), bio = clean(b.bio);
+  const puesto = clean(b.puesto).slice(0, 40), pos2 = clean(b.pos2).slice(0, 40), dorsal = clean(b.dorsal), bio = clean(b.bio);
   if (bio.length > 120) return J({ error: "La frase va hasta 120 caracteres." }, 400);
   if (dorsal && !/^\d{1,2}$/.test(dorsal)) return J({ error: "El número va de 0 a 99." }, 400);
-  await env.DB.prepare("INSERT INTO fichas(slug,puesto,dorsal,bio,actualizado) VALUES(?,?,?,?,?) ON CONFLICT(slug) DO UPDATE SET puesto=excluded.puesto,dorsal=excluded.dorsal,bio=excluded.bio,actualizado=excluded.actualizado").bind(slug, puesto, dorsal, bio, Math.floor(Date.now() / 1000)).run();
+  await env.DB.prepare("INSERT INTO fichas(slug,puesto,pos2,dorsal,bio,actualizado) VALUES(?,?,?,?,?,?) ON CONFLICT(slug) DO UPDATE SET puesto=excluded.puesto,pos2=excluded.pos2,dorsal=excluded.dorsal,bio=excluded.bio,actualizado=excluded.actualizado").bind(slug, puesto, pos2, dorsal, bio, Math.floor(Date.now() / 1000)).run();
   return J({ ok: true });
 }
 export async function fotoJ(env, req) {

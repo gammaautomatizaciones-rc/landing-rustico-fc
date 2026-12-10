@@ -14,8 +14,14 @@ var Cancha = (function () {
     else c.disabled = true;
     return c;
   }
+  // Posiciones de mi ficha (principal y segunda): se resaltan en la cancha, sin restringir nada.
+  function mias() {
+    var d = Reclamar.datos(), t = [];
+    PLANTEL.forEach(function (j) { if (d[j.slug] && d[j.slug].mio) { var m = Reclamar.mezcla(j); t = [m.puesto, m.pos2].join("|").toLowerCase(); } });
+    return POS.filter(function (p) { return t.indexOf(p.toLowerCase().slice(0, 5)) >= 0; });
+  }
   function hueco(eq, p, s, accion) {
-    var c = RFC.el("button", "cc libre"); c.type = "button"; c.setAttribute("aria-label", "Anotarme de " + p);
+    var c = RFC.el("button", "cc libre" + (mias().indexOf(p) >= 0 ? " sug" : "")); c.type = "button"; c.setAttribute("aria-label", "Anotarme de " + p);
     c.append(RFC.el("span", "av chica", "+"), RFC.el("span", "cn", p));
     c.addEventListener("click", function () { c.disabled = true; c.classList.add("tomado"); accion(RFC.post("/e", { device: RFC.dev(), equipo: eq, pos: p, slot: s })); });
     return c;

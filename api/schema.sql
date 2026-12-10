@@ -19,3 +19,4 @@ INSERT INTO resultados(rival,gf,gc,creado) SELECT 'Falta Envido',3,19,0 WHERE (S
 ALTER TABLE equipos ADD COLUMN pos TEXT NOT NULL DEFAULT 'Medio';
 ALTER TABLE equipos ADD COLUMN slot INTEGER NOT NULL DEFAULT 0;
 CREATE UNIQUE INDEX IF NOT EXISTS ie_lugar ON equipos(equipo,pos,slot);
+ALTER TABLE fichas ADD COLUMN pos2 TEXT NOT NULL DEFAULT '';

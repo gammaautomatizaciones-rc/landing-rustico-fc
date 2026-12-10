@@ -11,14 +11,14 @@ var Reclamar = (function () {
   }
   function pedir(j, hecho) { return RFC.post("/rc", { device: RFC.dev(), slug: j.slug }).then(function () { RFC.toast("Pedido enviado"); }, function (e) { RFC.toast(RFC.msg(e)); }).then(function () { return cargar(); }).then(hecho); }
   function ficha(j, hecho) {
-    var f = RFC.el("form", "ficha"), p = RFC.el("input"), d = RFC.el("input"), b = RFC.el("textarea"), g = RFC.el("button", "btn", "Guardar ficha");
-    p.placeholder = "Posición"; p.maxLength = 40; p.value = j.puesto || ""; d.placeholder = "Número"; d.inputMode = "numeric"; d.maxLength = 2; d.value = j.dorsal || "";
+    var f = RFC.el("form", "ficha"), p = RFC.el("input"), p2 = RFC.el("input"), d = RFC.el("input"), b = RFC.el("textarea"), g = RFC.el("button", "btn", "Guardar ficha");
+    p.placeholder = "Posición"; p.maxLength = 40; p.value = j.puesto || ""; p2.placeholder = "Segunda posición (opcional)"; p2.maxLength = 40; p2.value = j.pos2 || ""; d.placeholder = "Número"; d.inputMode = "numeric"; d.maxLength = 2; d.value = j.dorsal || "";
     b.placeholder = "Tu frase (hasta 120 caracteres)"; b.maxLength = 120; b.rows = 2; b.value = j.bio || ""; g.type = "submit";
-    [p, d, b].forEach(function (x) { x.setAttribute("aria-label", x.placeholder); });
-    f.append(RFC.el("p", "mute", "Esta es tu ficha: solo vos podés editarla."), p, d, b, g, Perfiles.boton("Cambiar mi foto de jugador", "/jfoto", { slug: j.slug }, hecho));
+    [p, p2, d, b].forEach(function (x) { x.setAttribute("aria-label", x.placeholder); });
+    f.append(RFC.el("p", "mute", "Esta es tu ficha: solo vos podés editarla."), p, p2, d, b, g, Perfiles.boton("Cambiar mi foto de jugador", "/jfoto", { slug: j.slug }, hecho));
     f.addEventListener("submit", function (e) {
       e.preventDefault(); g.disabled = true;
-      RFC.post("/jf", { device: RFC.dev(), slug: j.slug, puesto: p.value, dorsal: d.value, bio: b.value }).then(function () { RFC.toast("Ficha guardada"); return hecho(); }, function (x) { RFC.toast(RFC.msg(x)); }).then(function () { g.disabled = false; });
+      RFC.post("/jf", { device: RFC.dev(), slug: j.slug, puesto: p.value, pos2: p2.value, dorsal: d.value, bio: b.value }).then(function () { RFC.toast("Ficha guardada"); return hecho(); }, function (x) { RFC.toast(RFC.msg(x)); }).then(function () { g.disabled = false; });
     });
     return f;
   }
@@ -34,7 +34,7 @@ var Reclamar = (function () {
   }
   function mezcla(j) {
     var s = datos[j.slug] || {}, o = Object.assign({}, j, { reclamado: s.reclamado, mio: s.mio, estado: s.estado, bio: s.bio, k: s.k });
-    if (s.puesto) o.puesto = s.puesto; if (s.dorsal) o.dorsal = +s.dorsal; return o;
+    if (s.puesto) o.puesto = s.puesto; if (s.pos2) o.pos2 = s.pos2; if (s.dorsal) o.dorsal = +s.dorsal; return o;
   }
   return { cargar: cargar, panel: panel, mezcla: mezcla, datos: function () { return datos; } };
 })();
