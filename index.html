@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
@@ -16,6 +16,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="apple-touch-icon" href="img/favicon-180.png">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="comments.css">
 </head>
 <body>
 <header class="nav" id="top">
@@ -24,7 +25,7 @@
     <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
   </button>
   <nav class="menu" id="menu">
-    <a href="#plantel">Plantel</a><a href="#resultados">Resultados</a><a href="#contacto">Contacto</a>
+    <a href="#plantel">Plantel</a><a href="#resultados">Resultados</a><a href="#fotos">Fotos</a><a href="#vestuario">El vestuario</a><a href="#contacto">Contacto</a>
   </nav>
 </header>
 <main>
@@ -36,7 +37,7 @@
 </section>
 <section id="plantel" class="sec">
   <h2>Plantel</h2>
-  <p class="sub"><strong>16</strong> miembros · negro, rojo y blanco</p>
+  <p class="sub"><strong id="cuenta">16</strong> miembros · negro, rojo y blanco · tocá una ficha para ver su perfil</p>
   <div class="grid" id="plantel-grid"></div>
 </section>
 <section id="resultados" class="sec">
@@ -44,14 +45,38 @@
   <div class="resumen" id="resumen"></div>
   <ul class="partidos" id="partidos"></ul>
 </section>
+<section id="fotos" class="sec">
+  <h2>Fotos</h2>
+  <p class="sub">Subí tus fotos del equipo y comentalas.</p>
+  <div id="galeria"></div>
+</section>
+<section id="vestuario" class="sec">
+  <h2>El vestuario</h2>
+  <p class="sub">Comentá, respondé y reaccioná. Sin registro: solo un apodo.</p>
+  <div id="hilo-home"></div>
+</section>
 <section id="contacto" class="sec contacto">
   <h2>Contacto</h2>
   <p>¿Querés jugar un partido con nosotros? Escribinos.</p>
   <a class="btn" href="https://wa.me/5493855724412" target="_blank" rel="noopener">Escribinos por WhatsApp</a>
 </section>
 </main>
+<dialog id="foto-dlg" aria-label="Foto">
+  <button class="cerrar" id="foto-x" aria-label="Cerrar foto"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <img class="dialog-foto" id="foto-grande" alt="" width="1600" height="1200">
+  <p id="foto-cap"></p>
+  <div id="hilo-foto"></div>
+</dialog>
+<dialog id="perfil" aria-labelledby="perfil-nombre">
+  <button class="cerrar" id="perfil-x" aria-label="Cerrar perfil"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="perfil-cab"><div class="foto" id="perfil-foto"></div><div><h3 id="perfil-nombre"></h3><p class="puesto" id="perfil-puesto"></p></div></div>
+  <div id="hilo-perfil"></div>
+</dialog>
 <footer>Rústico FC · 2026</footer>
 <script src="data.js"></script>
+<script src="comments.js"></script>
+<script src="profile.js"></script>
+<script src="galeria.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

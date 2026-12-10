@@ -1,4 +1,4 @@
-﻿(function () {
+(function () {
   var $ = function (id) { return document.getElementById(id); };
   var NS = "http://www.w3.org/2000/svg";
   function el(tag, cls, txt) {
@@ -7,36 +7,20 @@
     if (txt != null) e.textContent = txt;
     return e;
   }
-  function camiseta() {
-    var s = document.createElementNS(NS, "svg");
-    s.setAttribute("viewBox", "0 0 64 64"); s.setAttribute("class", "camiseta");
-    s.setAttribute("role", "img"); s.setAttribute("aria-label", "Sin foto");
-    var p = document.createElementNS(NS, "path");
-    p.setAttribute("d", "M22 8l-14 8 6 14 6-3v27h24V27l6 3 6-14-14-8c-2 5-6 7-10 7s-8-2-10-7z");
-    p.setAttribute("fill", "#c8102e"); p.setAttribute("stroke", "#fff"); p.setAttribute("stroke-width", "2");
-    s.appendChild(p);
-    return s;
-  }
   var grid = $("plantel-grid");
+  $("cuenta").textContent = PLANTEL.length;
   PLANTEL.forEach(function (j) {
-    var c = el("article", "card reveal");
-    var f = el("div", "foto");
-    if (j.foto) {
-      var i = el("img"); i.src = j.foto; i.alt = "Foto de " + j.nombre; i.loading = "lazy";
-      i.width = 600; i.height = 600; f.appendChild(i);
-    } else f.appendChild(camiseta());
-    if (j.dorsal) f.appendChild(el("span", "dorsal", j.dorsal));
-    c.appendChild(f);
-    c.appendChild(el("h3", null, j.nombre));
+    var c = el("button", "card reveal");
+    c.type = "button";
+    c.setAttribute("aria-label", "Ver perfil de " + j.nombre);
+    c.appendChild(Perfil.foto(j));
+    c.appendChild(el("h3", null, j.nombre + (j.apodo ? " \u201C" + j.apodo + "\u201D" : "")));
     c.appendChild(el("p", "puesto", j.puesto));
+    c.addEventListener("click", function () { Perfil.abrir(j.slug, true); });
     grid.appendChild(c);
   });
-  var resto = MIEMBROS - PLANTEL.length;
-  var m = el("article", "card mas reveal");
-  m.appendChild(el("strong", null, "+" + resto + " más del plantel"));
-  m.appendChild(el("p", "puesto", "pronto sus fichas"));
-  grid.appendChild(m);
-
+  Perfil.inicio();
+  Hilo($("hilo-home"), "home");
   var pj = PARTIDOS.length, g = 0, gf = 0, gc = 0;
   var lista = $("partidos");
   PARTIDOS.forEach(function (x) {

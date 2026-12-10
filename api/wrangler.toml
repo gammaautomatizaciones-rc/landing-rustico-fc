@@ -1,0 +1,12 @@
+﻿name = "rustico-fc-api"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "rustico-fc-db"
+database_id = "2e01aa5d-d1d7-43cc-af44-bed020079775"
+
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "rustico-fc-fotos"
