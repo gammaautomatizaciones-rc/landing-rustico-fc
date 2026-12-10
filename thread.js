@@ -34,7 +34,7 @@ function Thread(box, scope, ph) {
       acc.appendChild(x);
     }
     cu.appendChild(acc);
-    d.append(RFC.avatar(c.adm ? "Milei" : c.nick), cu);
+    d.id = "c" + c.id; d.append(RFC.avatar(c.adm ? "Milei" : c.nick), cu);
     hijos.forEach(function (h) { cu.appendChild(item(h, [], true)); });
     return d;
   }
@@ -46,6 +46,7 @@ function Thread(box, scope, ph) {
       tops.reverse().forEach(function (c) {
         lista.appendChild(item(c, j.comments.filter(function (h) { return h.p === c.id; })));
       });
+      Deep.comentario();
     }).catch(function (e) { lista.replaceChildren(RFC.fail(cargar, e)); });
   }
   box.replaceChildren(caja(null, cargar), lista);

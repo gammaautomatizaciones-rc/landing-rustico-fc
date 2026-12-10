@@ -34,5 +34,5 @@ Views.jugadores = {
     });
     box.replaceChildren(RFC.el("h2", "tit", "El plantel"), RFC.el("p", "sub", PLANTEL.length + " amigos, una camiseta. Tocá uno para ver su perfil."), g);
   },
-  show: function () { this.pintar(); Reclamar.cargar().then(this.pintar.bind(this)); },
+  show: function () { this.pintar(); Reclamar.cargar().then(this.pintar.bind(this)).then(Deep.jugador); },
 };

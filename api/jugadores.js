@@ -1,5 +1,6 @@
 import { J, okDev, clean, SLUGS, ipHash } from "./lib.js";
 import { leerImg, guardar } from "./perfiles.js";
+import { porReclamo } from "./avisos.js";
 // Jugadores del plantel: reclamo (solicitud -> aprobacion del admin) y ficha editable SOLO por el dueño aprobado (por device_id).
 const dueno = async (env, slug, dev) => !!(dev && await env.DB.prepare("SELECT 1 FROM reclamos WHERE slug=? AND device_id=? AND estado='aprobado'").bind(slug, dev).first());
 export async function listJ(env, u) {
@@ -11,7 +12,7 @@ export async function listJ(env, u) {
   }
   return J({ j: out });
 }
-export async function reclamar(env, req) {
+export async function reclamar(env, req, ctx) {
   const b = await req.json(), dev = b.device, slug = b.slug, now = Math.floor(Date.now() / 1000);
   if (!okDev(dev) || !SLUGS.has(slug)) return J({ error: "datos invalidos" }, 400);
   const ap = await env.DB.prepare("SELECT nick FROM apodos WHERE device=?").bind(dev).first();
@@ -23,6 +24,7 @@ export async function reclamar(env, req) {
   if (n.n >= 3) return J({ error: "Ya tenés varias solicitudes pendientes." }, 429);
   await env.DB.prepare("DELETE FROM reclamos WHERE device_id=? AND slug=? AND estado='rechazado'").bind(dev, slug).run();
   await env.DB.prepare("INSERT INTO reclamos(slug,apodo,device_id,estado,creado) VALUES(?,?,?,'pendiente',?)").bind(slug, ap.nick, dev, now).run();
+  ctx.waitUntil(porReclamo(env, ap.nick, slug).catch(() => {}));
   return J({ ok: true }, 201);
 }
 export async function editar(env, req) {

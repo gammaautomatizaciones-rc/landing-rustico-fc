@@ -19,5 +19,5 @@ var Instalar = (function () {
     });
     return b;
   }
-  return { boton: boton };
+  return { boton: boton, instalada: instalada, ayuda: ayuda };
 })();

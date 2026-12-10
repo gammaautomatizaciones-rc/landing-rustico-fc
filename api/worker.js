@@ -6,15 +6,17 @@ import { listJ, reclamar, editar, fotoJ } from "./jugadores.js";
 import { listA, adminJ } from "./jadmin.js";
 import { listRes, adminRes } from "./resultados.js";
 import { listP, addP, getImg, delP } from "./fotos.js";
+import { suscribir, desuscribir } from "./push.js";
+import { porComentario, porReaccion } from "./avisos.js";
 
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: H });
     const u = new URL(req.url), p = u.pathname, m = p.match(/^\/c\/(\d+)$/), pm = p.match(/^\/p\/(\d+)$/), im = p.match(/^\/i\/(t-)?([0-9a-f]{32})$/);
     try {
       if (p === "/c" && req.method === "GET") return list(env, u);
-      if (p === "/c" && req.method === "POST") return add(env, req);
-      if (p === "/r" && req.method === "POST") return react(env, req);
+      if (p === "/c" && req.method === "POST") return add(env, req, ctx);
+      if (p === "/r" && req.method === "POST") return react(env, req, ctx);
       if (p === "/n" && req.method === "POST") return nick(env, req);
       if (p === "/e" && req.method === "GET") return listE(env, u);
       if (p === "/e" && req.method === "POST") return anotar(env, req);
@@ -25,7 +27,9 @@ export default {
       if (p === "/pf" && req.method === "GET") return listPf(env);
       if (p === "/pf" && req.method === "POST") return addPf(env, req);
       if (p === "/j" && req.method === "GET") return listJ(env, u);
-      if (p === "/rc" && req.method === "POST") return reclamar(env, req);
+      if (p === "/rc" && req.method === "POST") return reclamar(env, req, ctx);
+      if (p === "/ps" && req.method === "POST") return suscribir(env, req);
+      if (p === "/pu" && req.method === "POST") return desuscribir(env, req);
       if (p === "/jf" && req.method === "POST") return editar(env, req);
       if (p === "/jfoto" && req.method === "POST") return fotoJ(env, req);
       if (p === "/ja" && req.method === "GET") return listA(env, req);
@@ -60,7 +64,7 @@ async function list(env, u) {
   return J({ comments: cs.map((x) => ({ ...x, ...c[x.id] })) });
 }
 
-async function add(env, req) {
+async function add(env, req, ctx) {
   const b = await req.json();
   const nick = clean(b.nick), body = clean(b.body), parent = b.parent ? +b.parent : null;
   if (!(await okScope(env, b.scope))) return J({ error: "jugador inexistente" }, 400);
@@ -77,6 +81,8 @@ async function add(env, req) {
   const bad = await claimNick(env, req, nick, b.device);
   if (bad) return bad;
   const r = await env.DB.prepare("INSERT INTO comments(scope,parent_id,nick,body,device,ip,created,adm) VALUES(?,?,?,?,?,?,?,?)").bind(b.scope, parent, nick, body, b.device, ip, now, (await isAdmin(req)) ? 1 : 0).run();
+  const adm = await isAdmin(req);
+  ctx.waitUntil(porComentario(env, b, r.meta.last_row_id, adm ? "Milei" : nick).catch(() => {}));
   return J({ id: r.meta.last_row_id }, 201);
 }
 
@@ -89,12 +95,15 @@ async function nick(env, req) {
   return bad || J({ ok: true });
 }
 
-async function react(env, req) {
+async function react(env, req, ctx) {
   const b = await req.json(), id = +b.id;
   if (!KINDS.includes(b.kind) || !okDev(b.device) || !id) return J({ error: "datos invalidos" }, 400);
   if (!(await env.DB.prepare("SELECT 1 FROM comments WHERE id=?").bind(id).first())) return J({ error: "no existe" }, 404);
   const del = await env.DB.prepare("DELETE FROM reactions WHERE comment_id=? AND device=? AND kind=?").bind(id, b.device, b.kind).run();
-  if (!del.meta.changes) await env.DB.prepare("INSERT INTO reactions(comment_id,device,kind) VALUES(?,?,?)").bind(id, b.device, b.kind).run();
+  if (!del.meta.changes) {
+    await env.DB.prepare("INSERT INTO reactions(comment_id,device,kind) VALUES(?,?,?)").bind(id, b.device, b.kind).run();
+    ctx.waitUntil(porReaccion(env, id, b.device, b.kind, await isAdmin(req)).catch(() => {}));
+  }
   return J((await counts(env, [id], b.device))[id]);
 }
 

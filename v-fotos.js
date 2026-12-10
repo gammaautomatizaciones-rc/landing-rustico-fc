@@ -30,7 +30,7 @@ Views.fotos = {
     }
     box.replaceChildren(RFC.el("h2", "tit", "Fotos"), g); g.appendChild(RFC.skeleton(6));
     Fotos.lista().then(function (fs) {
-      g.replaceChildren();
+      g.replaceChildren(); Deep.foto(fs);
       if (!fs.length) { g.className = ""; g.appendChild(RFC.el("p", "vacio", "Todavía no hay fotos. Tocá + para subir la primera.")); }
       fs.forEach(function (f) {
         var b = RFC.el("button", "mini"), i = RFC.el("img"); b.type = "button";

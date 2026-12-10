@@ -16,7 +16,7 @@ Views.perfil = {
       c.appendChild(b);
     }
     var fb = Perfiles.boton("Subir mi foto de perfil", "/pf", {}, function () { return Perfiles.cargar().then(function () { Views.perfil.show(); }); });
-    c.appendChild(fb);
+    c.append(fb, Push.boton());
     var ins = Instalar.boton(), cf = RFC.el("div", "perfil-card conf");
     if (RFC.adm()) box.appendChild(AdminPanel.nodo());
     if (ins) { cf.append(RFC.el("h3", null, "Configuración"), ins); box.appendChild(cf); }
