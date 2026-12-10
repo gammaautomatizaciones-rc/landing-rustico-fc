@@ -2,7 +2,7 @@
 - Qué es: web del equipo de amigos de Gastón (16 miembros; negro, rojo, blanco). Estática, sin dependencias.
 - Repo: gammaautomatizaciones-rc/landing-rustico-fc (token: ~/.claude/credenciales/key_github_gammaautomatizaciones-rc.md)
 - URL: https://gammaautomatizaciones-rc.github.io/landing-rustico-fc/
-- Estructura (v2, app tipo red social, 5 pestañas por hash #/inicio #/partidos #/jugadores #/fotos #/vestuario): core.js (identidad, API, helpers), outer.js, main.js, una vista por archivo -*.js, 	hread.js (comentarios), eacts.js, sheet.js (hoja/visor), 
+- Estructura (v2, app tipo red social, 6 pestañas por hash #/inicio #/partidos #/equipos #/jugadores #/fotos #/vestuario + #/perfil desde el avatar de arriba): core.js (identidad, API, helpers), outer.js, main.js, una vista por archivo -*.js, 	hread.js (comentarios), eacts.js, sheet.js (hoja/visor), 
 ombre.js (cartel de apodo), upload.js; estilos ase.css, eed.css, sheet.css.
 - Actualizar: editar `data.js` (PLANTEL / PARTIDOS), `git add` de los archivos nombrados, commit y push a main; Pages republica solo (~1 min).
 - Logo/favicons/OG: poner el escudo en `logo.png` y correr `python -I assets-origen/gen_assets.py`.
@@ -16,3 +16,11 @@ ombre.js (cartel de apodo), upload.js; estilos ase.css, eed.css, sheet.css.
 - Admin (clave en `~/.claude/credenciales/key_rustico-fc_admin.md`, el Worker solo guarda el hash): borrar comentario `DELETE /c/<id>` (borra respuestas), borrar foto `DELETE /p/<id>`, ambos con header `x-admin-key`. Gastón abre una vez su link privado (con `#admin=`, está en ese .md) y ve botones Borrar.
 - Apodos (validados en el Worker, `api/nick.js`): se normaliza (minúsculas, sin tildes, des-leet 0345@$7 y 1=i/l, sin separadores, letras repetidas colapsadas). Contiene `gasto` → prohibido para todos. Milei y sinónimos (lista `MILEI` en `nick.js`: milei, javier milei, javi milei, javo, peluca, el peluca, el loco, presidente, libertario, leon, el leon) → solo con token admin. Resto: único por dispositivo (tabla apodos); cambiar de apodo libera el anterior. Para ampliar sinónimos, sumarlos a `MILEI` y redeployar.
 - Ruta POST /n {nick,device}: valida y reserva un apodo sin crear contenido (cartel de bienvenida). Versión Worker con /n: 7e587bc0; rollback a la anterior: a984cd8-25f2-4a50-87f9-401d72a43a85.
+
+## v3 (Perfil, Equipos, app instalable, reclamos) — rutas del Worker
+- Front: v-perfil.js (+frases.js, instalar.js, fotos-perfil.js, admin-panel.js), v-equipos.js + equipos-admin.js (consulta cada 4 s solo con la pestaña visible y envía `v`), reclamar.js ("Este soy yo" + ficha del dueño), manifest.webmanifest + sw.js + img/icon-*.png. Claves locales: rfc_dev, rfc_nick, rfc_adm, rfc_frase, rfc_rcs.
+- Equipos: GET/POST/DELETE `/e`; admin `POST /ea` (mover | sacar | reiniciar | partido). Tope 11 por equipo (`TOPE` en `api/equipos.js`). Tablas equipos, partido_proximo.
+- Fotos de perfil: GET/POST `/pf` (400 px, una por dispositivo, tabla perfiles). Se usan como avatar en toda la web por apodo.
+- Reclamos: GET `/j?device=`, POST `/rc` (pedido), POST `/jf` (ficha: puesto, número, frase ≤120) y `/jfoto` (solo el dueño aprobado, validado por device_id); admin `GET/POST /ja` (aprobar | rechazar | quitar), con x-admin. Tablas reclamos, fichas, perfiles; un solo dueño aprobado por jugador (índice único).
+- Versiones del Worker: 0a1f03da (actual: reclamos + fotos de perfil), 48bdce8f (equipos con contador de versión), 7e587bc0 (v2 con /n, rollback del bloque equipos). Rollback: `npx wrangler@3 rollback <version>`.
+- El repo local no tiene remote configurado: el push se hace a la URL con token, sin guardarlo en la config (token en la credencial de GitHub).
