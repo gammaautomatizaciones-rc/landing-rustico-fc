@@ -4,7 +4,6 @@
 .perfil .temp{color:var(--gold);font-weight:700;font-size:1rem;margin-top:6px}
 .partido .mini-b{min-height:44px;margin-left:8px}
 .planilla{display:flex;flex-direction:column;gap:10px}
-.sheet:has(.planilla){max-width:1060px}
 .pl-cab{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
 .pl-cab strong{flex:1 1 100%;font-size:1.1rem}
 .pl-filas{display:grid;grid-template-columns:1fr;gap:8px}
@@ -23,4 +22,4 @@
 .pl-star{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--mute);display:grid;place-items:center}
 .pl-star.on{color:var(--gold);border-color:var(--gold)}
 .pl-save{position:sticky;bottom:0;box-shadow:0 -10px 14px var(--bg)}
-@media (min-width:760px){.pl-filas{grid-template-columns:1fr 1fr}.pl-nums{grid-template-columns:repeat(11,1fr)}.pl-chips{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:760px){.sheet-root:not(.full) .sheet:has(.planilla){max-width:1000px}.pl-filas{grid-template-columns:1fr 1fr}.pl-nums{grid-template-columns:repeat(11,1fr)}.pl-chips{grid-template-columns:repeat(4,1fr)}}
