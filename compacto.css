@@ -50,3 +50,5 @@
   .sheet-root.on:not(.full) .sheet{transform:none}
 }
 @media (max-width:899px){.tab:not([aria-current]) span:not(.ic){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.tab[aria-current]{flex:2.2}}
+/* Celular: solo los dos botones de equipo y la cancha; el resto va dentro de Editar partido (solo admin). */
+@media (max-width:899px){.eq-top,.eq-r2{display:contents}.eq-r1,.eq-meta,.eq-chip,.eq-bar{display:none}.eq-top .mini-b.editar{position:absolute;right:16px;bottom:16px;z-index:4;background:rgba(24,24,24,.92);border:1px solid var(--line)}}
