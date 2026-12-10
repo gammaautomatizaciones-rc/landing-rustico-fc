@@ -19,7 +19,7 @@ var Jug = {
     t.append(RFC.el("h3", null, Jug.nombre(j)), RFC.el("p", "puesto", j.puesto + (j.dorsal ? " · #" + j.dorsal : "")));
     if (j.reclamado) t.appendChild(RFC.el("span", "insignia", "Reclamado"));
     if (j.bio) t.appendChild(RFC.el("p", "bio", "“" + j.bio + "”"));
-    cab.append(Jug.foto(j), t); d.append(cab, Reclamar.panel(j, function () { return Reclamar.cargar().then(function () { Sheet.cerrar(); Views.jugadores.pintar(); Jug.abrir(base); }); }), RFC.el("h4", "sub-tit", "Comentarios"), h);
+    cab.append(Jug.foto(j), t); d.append(cab, Reclamar.panel(j, function () { return Reclamar.cargar().then(function () { Views.jugadores.pintar(); Jug.abrir(base); }); }), RFC.el("h4", "sub-tit", "Comentarios"), h);
     Thread(h, j.slug, "Escribile algo a " + j.nombre + "…");
     Sheet.abrir(j.nombre, d, false);
   },

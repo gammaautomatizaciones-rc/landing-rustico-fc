@@ -42,6 +42,7 @@ var RFC = (function () {
   var COL = ["#c8102e", "#8a1c2b", "#9a7410", "#505050", "#2f6f4f", "#4a4a8a"];
   function avatar(n, cls) {
     var h = 0, i; n = n || "?";
+    if (fp[n.toLowerCase()]) { var im = el("img", "av" + (cls ? " " + cls : "")); im.src = API_URL + "/i/" + fp[n.toLowerCase()]; im.alt = ""; im.loading = "lazy"; return im; }
     for (i = 0; i < n.length; i++) h = (h * 31 + n.charCodeAt(i)) | 0;
     var a = el("span", "av" + (cls ? " " + cls : ""), (n.trim()[0] || "?").toUpperCase());
     a.style.background = COL[Math.abs(h) % COL.length]; a.setAttribute("aria-hidden", "true");
