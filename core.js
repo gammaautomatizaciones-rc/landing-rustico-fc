@@ -38,6 +38,7 @@ var RFC = (function () {
     if (s < 86400) return "hace " + Math.floor(s / 3600) + " h";
     return "hace " + Math.floor(s / 86400) + " d";
   }
+  var fp = {}; // fotos de perfil por apodo (minusculas -> clave), se llena desde /pf
   var COL = ["#c8102e", "#8a1c2b", "#9a7410", "#505050", "#2f6f4f", "#4a4a8a"];
   function avatar(n, cls) {
     var h = 0, i; n = n || "?";
@@ -62,7 +63,7 @@ var RFC = (function () {
     return d;
   }
   return {
-    el: el, ls: ls, adm: adm, nick: nick, dev: dev, msg: msg, toast: toast, hace: hace, avatar: avatar, who: who, skeleton: skeleton, fail: fail,
+    el: el, ls: ls, fp: fp, adm: adm, nick: nick, dev: dev, msg: msg, toast: toast, hace: hace, avatar: avatar, who: who, skeleton: skeleton, fail: fail,
     get: function (p) { return call("GET", p); }, post: function (p, b) { return call("POST", p, b); },
     del: function (p) { return call("DELETE", p, null, true); }, call: call,
   };

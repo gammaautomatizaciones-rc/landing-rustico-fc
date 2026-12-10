@@ -34,5 +34,6 @@ var Upload = (function () {
     });
     Sheet.abrir("Subir foto", f, false);
   }
-  return { abrir: abrir };
+  function cuadrada(file, lado) { return decodificar(file).then(function (i) { return aBlob(i, lado, true, 0.82); }); }
+  return { abrir: abrir, cuadrada: cuadrada };
 })();

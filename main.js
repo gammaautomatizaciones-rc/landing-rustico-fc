@@ -7,5 +7,6 @@
     a.append(RFC.icon(t[2], 24), RFC.el("span", null, t[1])); nav.appendChild(a);
   });
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(function () {});
-  Sheet.init(); Nombre.init(); Router.init();
+  Sheet.init(); Nombre.init();
+  Promise.all([Perfiles.cargar(), Reclamar.cargar()]).then(Router.init, Router.init);
 })();

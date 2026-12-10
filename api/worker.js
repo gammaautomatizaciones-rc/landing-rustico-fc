@@ -1,6 +1,9 @@
 import { J, H, KINDS, okDev, clean, sha, isAdmin, ipHash, okScope } from "./lib.js";
 import { claimNick } from "./nick.js";
 import { listE, anotar, salir, adminE } from "./equipos.js";
+import { listPf, addPf } from "./perfiles.js";
+import { listJ, reclamar, editar, fotoJ } from "./jugadores.js";
+import { listA, adminJ } from "./jadmin.js";
 import { listP, addP, getImg, delP } from "./fotos.js";
 
 export default {
@@ -16,6 +19,14 @@ export default {
       if (p === "/e" && req.method === "POST") return anotar(env, req);
       if (p === "/e" && req.method === "DELETE") return salir(env, u);
       if (p === "/ea" && req.method === "POST") return adminE(env, req);
+      if (p === "/pf" && req.method === "GET") return listPf(env);
+      if (p === "/pf" && req.method === "POST") return addPf(env, req);
+      if (p === "/j" && req.method === "GET") return listJ(env, u);
+      if (p === "/rc" && req.method === "POST") return reclamar(env, req);
+      if (p === "/jf" && req.method === "POST") return editar(env, req);
+      if (p === "/jfoto" && req.method === "POST") return fotoJ(env, req);
+      if (p === "/ja" && req.method === "GET") return listA(env, req);
+      if (p === "/ja" && req.method === "POST") return adminJ(env, req);
       if (m && req.method === "DELETE") return del(env, req, +m[1]);
       if (p === "/p" && req.method === "GET") return listP(env);
       if (p === "/p" && req.method === "POST") return addP(env, req);
