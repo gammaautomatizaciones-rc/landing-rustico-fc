@@ -9,7 +9,8 @@ var AdminPanel = (function () {
         j.pendientes.forEach(function (x) { c.appendChild(fila(x, ["Aprobar", "aprobar", "btn"], ["Rechazar", "rechazar", "btn sec"])); });
         c.appendChild(RFC.el("h4", "sub-tit", "Jugadores reclamados (" + j.reclamados.length + ")"));
         if (!j.reclamados.length) c.appendChild(RFC.el("p", "mute", "Ninguno todavía."));
-        j.reclamados.forEach(function (x) { c.appendChild(fila(x, ["Quitar reclamo", "quitar", "btn sec"])); });
+        if (j.reclamados.length) c.appendChild(RFC.el("p", "mute", "Antes de autorizar a alguien a cargar resultados y puntajes, verificá que es él."));
+        j.reclamados.forEach(function (x) { var on = j.estadisticos.indexOf(x.slug) >= 0; c.appendChild(fila(x, ["Quitar reclamo", "quitar", "btn sec"], [on ? "Quitar permiso de estadístico" : "Autorizar para cargar resultados y estadísticas", "estadistico", on ? "btn sec" : "btn", { on: !on }])); });
       }, function (e) { c.replaceChildren(RFC.fail(pintar, e)); });
     }
     function fila(x, a, b) {
@@ -17,7 +18,7 @@ var AdminPanel = (function () {
       r.appendChild(t);
       [a, b].forEach(function (o) {
         if (!o) return; var bt = RFC.el("button", o[2], o[0]); bt.type = "button";
-        bt.addEventListener("click", function () { bt.disabled = true; RFC.post("/ja", { accion: o[1], id: x.id }).then(function () { RFC.toast("Listo"); }, function (e) { RFC.toast(RFC.msg(e)); }).then(pintar); });
+        bt.addEventListener("click", function () { bt.disabled = true; RFC.post("/ja", Object.assign({ accion: o[1], id: x.id }, o[3] || {})).then(function () { RFC.toast("Listo"); }, function (e) { RFC.toast(RFC.msg(e)); }).then(pintar); });
         r.appendChild(bt);
       });
       return r;

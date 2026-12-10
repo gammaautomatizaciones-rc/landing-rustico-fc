@@ -11,14 +11,15 @@ var Partidos = {
     info.append(RFC.el("strong", null, p.local + " vs " + p.rival), RFC.el("span", "t", [p.fecha, p.lugar].filter(Boolean).join(" · ") || "Partido jugado"));
     if (p.notas) info.appendChild(RFC.el("span", "t", p.notas));
     c.append(RFC.el("span", "estado", txt), info, m);
-    if (RFC.adm() && p.id) { var e = RFC.el("button", "mini-b", "Editar"); e.type = "button"; e.addEventListener("click", function () { PartidosAdmin.abrir(p, hecho); }); c.appendChild(e); }
+    if (p.id && (Stats.edita() || Object.keys(Stats.deMatch(p.id)).length)) { var e = RFC.el("button", "mini-b", "Puntajes"); e.type = "button"; e.addEventListener("click", function () { Planilla.abrir(p, hecho); }); c.appendChild(e); }
+    if (Stats.edita() && p.id) { var ed = RFC.el("button", "mini-b", "Editar"); ed.type = "button"; ed.addEventListener("click", function () { PartidosAdmin.abrir(p, hecho); }); c.appendChild(ed); }
     return c;
   },
 };
 Views.partidos = {
   show: function () {
     var box = document.getElementById("v-partidos"), self = this;
-    Promise.resolve(RFC.get("/rs").then(function (j) { Partidos.lista = j.partidos; }, function () {})).then(function () { self.pinta(box); });
+    Promise.all([RFC.get("/rs").then(function (j) { Partidos.lista = j.partidos; }, function () {}), Stats.cargar()]).then(function () { self.pinta(box); });
   },
   pinta: function (box) {
     var self = this, propios = Partidos.lista.filter(Partidos.propio), g = 0, e = 0, p = 0, gf = 0, gc = 0;
@@ -29,7 +30,7 @@ Views.partidos = {
     });
     Partidos.lista.forEach(function (x, i) { var c = Partidos.tarjeta(x, hecho); c.style.animationDelay = i * 50 + "ms"; lista.appendChild(c); });
     box.replaceChildren(RFC.el("h2", "tit", "Historial de partidos"));
-    if (RFC.adm()) { var b = RFC.el("button", "btn", "Cargar resultado"); b.type = "button"; b.addEventListener("click", function () { PartidosAdmin.abrir(null, hecho); }); box.appendChild(b); }
+    if (Stats.edita()) { var b = RFC.el("button", "btn", "Cargar resultado"); b.type = "button"; b.addEventListener("click", function () { PartidosAdmin.abrir(null, hecho); }); box.appendChild(b); }
     box.append(res, lista);
   },
 };

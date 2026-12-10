@@ -21,6 +21,7 @@ var RFC = (function () {
   function call(method, path, body, borrar) {
     var h = {}, o = { method: method, headers: h };
     if (body) { h["content-type"] = "application/json"; o.body = JSON.stringify(body); }
+    if (method !== "GET") h["x-dev"] = dev();
     if (adm()) h[borrar ? "x-admin-key" : "x-admin"] = adm();
     return fetch(API_URL + path, o).then(function (r) {
       return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || "No se pudo."); return j; });

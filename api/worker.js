@@ -5,6 +5,7 @@ import { listPf, addPf } from "./perfiles.js";
 import { listJ, reclamar, editar, fotoJ } from "./jugadores.js";
 import { listA, adminJ } from "./jadmin.js";
 import { listRes, adminRes } from "./resultados.js";
+import { listPt, adminPt } from "./puntos.js";
 import { listP, addP, getImg, delP } from "./fotos.js";
 import { suscribir, desuscribir } from "./push.js";
 import { porComentario, porReaccion } from "./avisos.js";
@@ -24,6 +25,8 @@ export default {
       if (p === "/ea" && req.method === "POST") return adminE(env, req);
       if (p === "/rs" && req.method === "GET") return listRes(env);
       if (p === "/rs" && req.method === "POST") return adminRes(env, req);
+      if (p === "/pt" && req.method === "GET") return listPt(env, req, u);
+      if (p === "/pt" && req.method === "POST") return adminPt(env, req);
       if (p === "/pf" && req.method === "GET") return listPf(env);
       if (p === "/pf" && req.method === "POST") return addPf(env, req);
       if (p === "/j" && req.method === "GET") return listJ(env, u);
