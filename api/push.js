@@ -1,7 +1,7 @@
 import { J, okDev, isAdmin } from "./lib.js";
 import { enviar } from "./webpush.js";
 // Suscripciones a los avisos (una por navegador) y envío con límites: sin repetir lo mismo en 60 s y tope diario por dispositivo.
-const HOST = /(^|\.)(googleapis\.com|mozilla\.com|push\.apple\.com|windows\.com)$/, DIA = 30;
+const HOST = /(^|\.)(googleapis\.com|google\.com|mozilla\.com|push\.apple\.com|windows\.com)$/, DIA = 30;
 const ok = (s) => s && typeof s.endpoint === "string" && s.endpoint.length < 600 && s.keys && /^[\w-]{80,100}$/.test(s.keys.p256dh || "") && /^[\w-]{20,30}$/.test(s.keys.auth || "");
 export async function suscribir(env, req) {
   const b = await req.json(), s = b.sub;

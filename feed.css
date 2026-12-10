@@ -56,3 +56,5 @@ body[data-vista=fotos] .fab{display:grid}
 .btn.sec{background:#2a2a2a}
 .mute{color:var(--mute)}
 .destaca{border-radius:10px;animation:dest 2.4s var(--ease)}@keyframes dest{0%,60%{background:rgba(200,16,46,.28)}100%{background:transparent}}
+.tarj{display:flex;flex-direction:column;gap:4px;width:100%;text-align:left;color:var(--txt);min-height:44px}.tarj strong{font-size:1.1rem}.tarj .anot{color:var(--red);font-weight:700}.tarj-p{cursor:pointer}.tarj-p .link{width:100%}
+.tira{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}.tira-i{flex:none;width:96px;height:96px;border:0;padding:0;border-radius:12px;overflow:hidden;background:var(--card2);scroll-snap-align:start}.tira-i img{width:100%;height:100%;object-fit:cover}
