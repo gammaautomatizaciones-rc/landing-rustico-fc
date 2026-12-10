@@ -25,7 +25,7 @@
   #app{grid-template-columns:76px minmax(0,1fr)}
   .top{padding:18px 0 8px;justify-content:center}.marca{display:none}
   .tabs{padding:10px 8px;align-items:center}.tab{width:56px;padding:0;justify-content:center}
-  .tab span,.side-q{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .tab span:not(.ic),.side-q{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .side-user{padding:4px}.side-pie .btn{display:none}
 }
 @media (min-width:1280px){
