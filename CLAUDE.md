@@ -41,3 +41,8 @@ Layout en compacto.css (carga despues de sidebar.css). Equipos: celular = botone
 - Solo el admin y el estadistico (jugador con ficha reclamada, autorizado por el admin desde Perfil > Panel admin; tabla estadisticos) cargan resultados y puntajes 1-10 (pasos de 0,5); todos los ven. Tabla puntos(partido_id, slug, pt), resultados.figura (manual; si no, el de mayor puntaje). Permiso validado en el Worker (puede() en api/lib.js; header x-dev). Rutas GET/POST /pt. Front: stats.js, planilla.js, imagen.js (PNG 1080x1350 para el grupo, solo estadistico/admin), stats.css.
 - Worker b704bd32 (rollback f72ba0cd; las tablas nuevas quedan inertes). Front: git revert de f84ff6f.
 - Goles/asistencias/tarjetas: no implementados (pedidos como opcionales, fuera de la pantalla principal).
+
+## v8 (10/12/2026): solo quienes jugaron + puntaje por chips
+- Nomina por partido en D1 (esultados.nomina, JSON slug->equipo) y al cerrar Equipos (einiciar) se guarda la formacion en partido_proximo.ult; si coincide con los equipos del partido, 
+omina.js la precarga. Planilla: chips 1-10 + ,5, solo los de la nomina; sacar a alguien borra su puntaje (aviso antes).
+- Rollback: Worker 5a7ee659 -> b704bd32; front: revertir commits ba78de5 y el siguiente.
