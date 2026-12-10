@@ -24,3 +24,7 @@ ombre.js (cartel de apodo), upload.js; estilos ase.css, eed.css, sheet.css.
 - Reclamos: GET `/j?device=`, POST `/rc` (pedido), POST `/jf` (ficha: puesto, número, frase ≤120) y `/jfoto` (solo el dueño aprobado, validado por device_id); admin `GET/POST /ja` (aprobar | rechazar | quitar), con x-admin. Tablas reclamos, fichas, perfiles; un solo dueño aprobado por jugador (índice único).
 - Versiones del Worker: 0a1f03da (actual: reclamos + fotos de perfil), 48bdce8f (equipos con contador de versión), 7e587bc0 (v2 con /n, rollback del bloque equipos). Rollback: `npx wrangler@3 rollback <version>`.
 - El repo local no tiene remote configurado: el push se hace a la URL con token, sin guardarlo en la config (token en la credencial de GitHub).
+## v4 (10/12)
+- Equipos: nombres y tope en partido_proximo (n1, n2, tope; default Enzo/Elías/5), editables por el admin desde el encabezado. Cancha con lugares (equipos.pos, equipos.slot; indice unico equipo+pos+slot): se anota tocando el + y quien llega primero se queda el lugar; formacion sugerida segun el tope (form() en api/equipos.js).
+- Resultados: tabla resultados, rutas GET/POST /rs (alta, edicion y baja solo con x-admin); la semilla son los 3 partidos de data.js. Front: v-partidos.js y partidos-admin.js.
+- Worker v4 6a7d3fc1 (rollback: 29da7d87 y antes 0a1f03da). Plantel de 17 (Elias y Mini separados).

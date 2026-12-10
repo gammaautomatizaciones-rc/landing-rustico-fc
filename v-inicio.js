@@ -5,7 +5,7 @@ Views.inicio = {
     var rc = Partidos.record(), hero = RFC.el("section", "hero"), im = RFC.el("img");
     im.src = "img/logo.png"; im.alt = "Escudo del Rústico FC"; im.width = 84; im.height = 84;
     var tx = RFC.el("div");
-    tx.append(RFC.el("h1", null, "Rústico FC"), RFC.el("p", "lema", "16 amigos, una camiseta"),
+    tx.append(RFC.el("h1", null, "Rústico FC"), RFC.el("p", "lema", "17 amigos, una camiseta"),
       RFC.el("p", "rec", rc.g + " V · " + rc.e + " E · " + rc.p + " D"));
     hero.append(im, tx);
     var ult = PARTIDOS[PARTIDOS.length - 1], sec = RFC.el("section", "ult");
