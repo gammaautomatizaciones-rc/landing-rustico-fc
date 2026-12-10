@@ -10,6 +10,7 @@ export default {
       if (p === "/c" && req.method === "GET") return list(env, u);
       if (p === "/c" && req.method === "POST") return add(env, req);
       if (p === "/r" && req.method === "POST") return react(env, req);
+      if (p === "/n" && req.method === "POST") return nick(env, req);
       if (m && req.method === "DELETE") return del(env, req, +m[1]);
       if (p === "/p" && req.method === "GET") return listP(env);
       if (p === "/p" && req.method === "POST") return addP(env, req);
@@ -58,6 +59,15 @@ async function add(env, req) {
   if (bad) return bad;
   const r = await env.DB.prepare("INSERT INTO comments(scope,parent_id,nick,body,device,ip,created,adm) VALUES(?,?,?,?,?,?,?,?)").bind(b.scope, parent, nick, body, b.device, ip, now, (await isAdmin(req)) ? 1 : 0).run();
   return J({ id: r.meta.last_row_id }, 201);
+}
+
+// Valida y reserva un apodo sin crear contenido (lo usa el cartel de bienvenida).
+async function nick(env, req) {
+  const b = await req.json(), n = clean(b.nick);
+  if (!okDev(b.device)) return J({ error: "dispositivo invalido" }, 400);
+  if (!n || n.length > 30) return J({ error: "El apodo va de 1 a 30 caracteres." }, 400);
+  const bad = await claimNick(env, req, n, b.device);
+  return bad || J({ ok: true });
 }
 
 async function react(env, req) {

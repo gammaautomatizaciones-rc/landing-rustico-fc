@@ -2,81 +2,70 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rústico FC · 16 amigos, una camiseta</title>
-<meta name="description" content="Rústico FC: equipo de fútbol de 16 amigos. Plantel, resultados y contacto.">
+<meta name="description" content="Rústico FC: equipo de fútbol de 16 amigos. Partidos, jugadores, fotos y el vestuario.">
 <meta name="theme-color" content="#0d0d0d">
 <link rel="canonical" href="https://gammaautomatizaciones-rc.github.io/landing-rustico-fc/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Rústico FC · 16 amigos, una camiseta">
-<meta property="og:description" content="Plantel, resultados y contacto del Rústico FC.">
+<meta property="og:description" content="Partidos, jugadores, fotos y el vestuario del Rústico FC.">
 <meta property="og:image" content="https://gammaautomatizaciones-rc.github.io/landing-rustico-fc/img/og.png">
 <meta property="og:url" content="https://gammaautomatizaciones-rc.github.io/landing-rustico-fc/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="apple-touch-icon" href="img/favicon-180.png">
-<link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="comments.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="feed.css">
+<link rel="stylesheet" href="sheet.css">
 </head>
 <body>
-<header class="nav" id="top">
-  <a class="brand" href="#top"><img src="img/logo.png" alt="" width="36" height="36"><span>Rústico FC</span></a>
-  <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
-    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-  </button>
-  <nav class="menu" id="menu">
-    <a href="#plantel">Plantel</a><a href="#resultados">Resultados</a><a href="#fotos">Fotos</a><a href="#vestuario">El vestuario</a><a href="#contacto">Contacto</a>
-  </nav>
-</header>
-<main>
-<section class="hero">
-  <img class="hero-logo" src="img/logo.png" alt="Escudo del Rústico FC" width="220" height="220">
-  <h1>Rústico FC</h1>
-  <p class="lema">16 amigos, una camiseta</p>
-  <a class="btn" href="https://wa.me/5493855724412" target="_blank" rel="noopener">Escribinos</a>
-</section>
-<section id="plantel" class="sec">
-  <h2>Plantel</h2>
-  <p class="sub"><strong id="cuenta">16</strong> miembros · negro, rojo y blanco · tocá una ficha para ver su perfil</p>
-  <div class="grid" id="plantel-grid"></div>
-</section>
-<section id="resultados" class="sec">
-  <h2>Resultados</h2>
-  <div class="resumen" id="resumen"></div>
-  <ul class="partidos" id="partidos"></ul>
-</section>
-<section id="fotos" class="sec">
-  <h2>Fotos</h2>
-  <p class="sub">Subí tus fotos del equipo y comentalas.</p>
-  <div id="galeria"></div>
-</section>
-<section id="vestuario" class="sec">
-  <h2>El vestuario</h2>
-  <p class="sub">Comentá, respondé y reaccioná. Sin registro: solo un apodo.</p>
-  <div id="hilo-home"></div>
-</section>
-<section id="contacto" class="sec contacto">
-  <h2>Contacto</h2>
-  <p>¿Querés jugar un partido con nosotros? Escribinos.</p>
-  <a class="btn" href="https://wa.me/5493855724412" target="_blank" rel="noopener">Escribinos por WhatsApp</a>
-</section>
-</main>
-<dialog id="foto-dlg" aria-label="Foto">
-  <button class="cerrar" id="foto-x" aria-label="Cerrar foto"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  <img class="dialog-foto" id="foto-grande" alt="" width="1600" height="1200">
-  <p id="foto-cap"></p>
-  <div id="hilo-foto"></div>
-</dialog>
-<dialog id="perfil" aria-labelledby="perfil-nombre">
-  <button class="cerrar" id="perfil-x" aria-label="Cerrar perfil"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  <div class="perfil-cab"><div class="foto" id="perfil-foto"></div><div><h3 id="perfil-nombre"></h3><p class="puesto" id="perfil-puesto"></p></div></div>
-  <div id="hilo-perfil"></div>
-</dialog>
-<footer>Rústico FC · 2026</footer>
+<div id="app">
+  <header class="top">
+    <img src="img/logo.png" alt="" width="34" height="34"><span class="marca">Rústico FC</span>
+    <button class="perfil-btn" id="perfil-btn" type="button" aria-label="Tu perfil"></button>
+  </header>
+  <main class="vistas">
+    <section class="vista" id="v-inicio" aria-label="Inicio"></section>
+    <section class="vista" id="v-partidos" aria-label="Partidos"></section>
+    <section class="vista" id="v-jugadores" aria-label="Jugadores"></section>
+    <section class="vista" id="v-fotos" aria-label="Fotos"></section>
+    <section class="vista" id="v-vestuario" aria-label="Vestuario"></section>
+    <div id="fab-box"></div>
+  </main>
+  <nav class="tabs" id="tabs" aria-label="Secciones"></nav>
+</div>
+<div class="sheet-root" id="sheet" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-tit">
+    <div class="sheet-cab"><strong id="sheet-tit"></strong><button id="sheet-x" type="button" aria-label="Cerrar"></button></div>
+    <div class="sheet-cuerpo" id="sheet-cuerpo"></div>
+  </div>
+</div>
+<div class="modal-root" id="nombre" hidden>
+  <form class="modal" id="nom-form" role="dialog" aria-modal="true" aria-labelledby="nom-tit" novalidate>
+    <img src="img/logo.png" alt="" width="72" height="72">
+    <h2 id="nom-tit">¡Bienvenido a Rústico FC!</h2>
+    <p id="nom-sub">¿Cómo te llamás?</p>
+    <input id="nom-in" type="text" maxlength="30" autocomplete="nickname" placeholder="Tu apodo" aria-label="Tu apodo">
+    <p class="err" id="nom-err" role="alert"></p>
+    <button class="btn" id="nom-go" type="submit">Entrar</button>
+    <button class="link" id="nom-no" type="button" hidden>Cancelar</button>
+  </form>
+</div>
 <script src="data.js"></script>
-<script src="comments.js"></script>
-<script src="profile.js"></script>
-<script src="galeria.js"></script>
-<script src="app.js"></script>
+<script src="core.js"></script>
+<script src="icons.js"></script>
+<script src="router.js"></script>
+<script src="reacts.js"></script>
+<script src="thread.js"></script>
+<script src="sheet.js"></script>
+<script src="nombre.js"></script>
+<script src="v-partidos.js"></script>
+<script src="v-jugadores.js"></script>
+<script src="upload.js"></script>
+<script src="v-fotos.js"></script>
+<script src="v-vestuario.js"></script>
+<script src="v-inicio.js"></script>
+<script src="main.js"></script>
 </body>
 </html>
