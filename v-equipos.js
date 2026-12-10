@@ -25,10 +25,10 @@ var Equipos = (function () {
   }
   function cabecera(c) {
     var p = data.partido, r1 = RFC.el("div", "eq-r1"), r2 = RFC.el("div", "eq-r2"), parejo = c[1] === c[2];
-    r1.appendChild(RFC.el("h2", "eq-vs", p.n1 + " vs " + p.n2 + " · " + data.tope + " vs " + data.tope));
-    if (RFC.adm() && window.EquiposAdmin) r1.appendChild(EquiposAdmin.cab(p, accion));
-    r2.append(RFC.el("span", "eq-meta", [p.titulo, p.fecha, p.lugar].filter(Boolean).join(" · ")),
-      RFC.el("span", "eq-chip" + (parejo ? "" : " hay"), parejo ? "Equipos parejos" : "Faltan: " + (c[1] < c[2] ? p.n1 : p.n2)));
+    r1.appendChild(RFC.el("h2", "eq-vs", p.titulo || (p.n1 + " vs " + p.n2 + " · " + data.tope + " vs " + data.tope)));
+    r2.append(RFC.el("span", "eq-meta", [p.fecha, p.lugar].filter(Boolean).join(" · ")),
+      RFC.el("span", "eq-chip" + (parejo ? "" : " hay"), parejo ? "Parejos" : "Faltan: " + (c[1] < c[2] ? p.n1 : p.n2)));
+    if (RFC.adm() && window.EquiposAdmin) r2.appendChild(EquiposAdmin.cab(p, accion));
     top.replaceChildren(r1, r2);
   }
   function pinta() {

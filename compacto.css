@@ -1,5 +1,5 @@
 /* Equipos y Jugadores sin scroll de pagina (celular y compu): una linea de partido, cancha al centro, barra de anotados; grilla densa de jugadores. */
-.tab{font-size:.94rem;padding:0 2px;letter-spacing:-.02em}
+.tab{font-size:.94rem;padding:0 2px}
 #v-equipos.on,#v-jugadores.on{display:flex;flex-direction:column;overflow:hidden;padding:8px 12px}
 .eq-top{flex:none;display:flex;flex-direction:column;gap:2px}
 .eq-r1,.eq-r2{display:flex;align-items:center;gap:8px;min-width:0}
@@ -9,7 +9,7 @@
 .eq-chip.hay{background:var(--red);color:#fff}
 .eq-top .mini-b.editar{flex:none;min-height:44px;padding:0 12px}
 .cancha-box{flex:1;min-height:0;margin:4px 0;display:flex;flex-direction:column}
-.cancha-tabs{flex:none;margin:0 0 6px}
+.cancha-tabs{flex:none;margin:0 0 6px;width:min(100%,520px);align-self:center}
 .campo-w{flex:1;min-height:0;container-type:size;display:grid;place-items:center}
 .campo-j{width:min(100cqw,75cqh);aspect-ratio:3/4}
 .cc .av,.cc.libre .av{width:44px;height:44px}
@@ -19,19 +19,19 @@
 .eq-cols{display:none}
 .eq-cols.abierta{display:grid;position:absolute;left:0;right:0;bottom:60px;max-height:60%;overflow-y:auto;padding:10px 12px;background:var(--bg);border-top:2px solid var(--red);box-shadow:0 -8px 24px rgba(0,0,0,.6);z-index:5}
 .eq-fila{min-height:44px}
-.eq-edit{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
+.eq-edit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:0}.eq-edit>*{min-width:0;width:100%}
 .eq-edit .ancho,.eq-edit .mini-b{grid-column:1/-1}
 .eq-edit .btn{width:100%}
 /* Jugadores: grilla densa, detalle en hoja */
 #v-jugadores .tit{display:none}
-.grid-j{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.jcard{padding:6px;gap:0;min-width:0}
+.grid-j{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.jcard{padding:4px;gap:0;min-width:0}
 .jcard .jfoto{margin-bottom:4px}
 .jcard strong,.ja,.jcard .puesto{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.95rem;line-height:1.3}
 .ja{color:var(--gold);font-weight:700}.ja:empty{display:none}
 .jcard.ap .jn{display:none}.jcard.ap .ja{color:var(--txt);font-weight:800}
 .dorsal{top:4px;right:4px;min-width:24px;padding:0 6px;font-size:.95rem}
-#v-jugadores.on{padding-bottom:16px;overflow-y:auto;display:block}
+#v-jugadores.on{padding:8px 12px;overflow-y:auto;display:block}
 @media (min-width:900px){
   #v-equipos.on{display:grid;grid-template-columns:minmax(0,1fr) 400px;grid-template-rows:auto minmax(0,1fr);gap:0 28px;padding:18px 28px 20px}
   .eq-top{grid-column:1/3;margin-bottom:6px}.eq-vs{font-size:1.5rem}
@@ -49,3 +49,4 @@
   .sheet-root:not(.full) .sheet{max-width:440px;max-height:none;height:100%;border-radius:0;transform:translateX(100%)}
   .sheet-root.on:not(.full) .sheet{transform:none}
 }
+@media (max-width:899px){.tab:not([aria-current]) span:not(.ic){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.tab[aria-current]{flex:2.2}}
