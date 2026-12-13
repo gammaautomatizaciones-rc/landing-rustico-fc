@@ -41,6 +41,7 @@ const PROXIMO = {
   cancha: {
     suyos: [{ n: "Puma", x: .5, y: .93 }, { n: "Homero", x: .5, y: .62 }, { n: "Gonzalo", x: .2, y: .73 }, { n: "Nacho", x: .5, y: .73 }, { n: "Nahuel", x: .8, y: .73 },
       { n: "Iaio", x: .2, y: .83 }, { n: "Javi", x: .5, y: .83 }, { n: "Claudio", x: .8, y: .83 }],
-    nuestros: [],
+    nuestros: [{ n: "Milei", x: .5, y: .07 }, { n: "Barre", x: .2, y: .17 }, { n: "Nacho", x: .5, y: .17 }, { n: "Nico", x: .8, y: .17 }, { n: "Facu", x: .33, y: .27 }, { n: "Loto", x: .67, y: .27 },
+      { n: "Lucas", x: .33, y: .38 }, { n: "Elias", x: .67, y: .38 }],
   },
 };
