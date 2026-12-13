@@ -18,7 +18,7 @@ var Convocados = (function () {
   function tarjeta() {
     if (typeof PROXIMO === "undefined") return null;
     var box = RFC.el("section", "cv"), g = RFC.el("div", "cv-grid"), b = RFC.el("div", "cv-btns");
-    [["Rústico", "n"], ["Mileistas", "r"], ["Los dos", "a"]].forEach(function (x) {
+    [["Rústico", "n"], ["Champán", "r"], ["Los dos", "a"]].forEach(function (x) {
       var k = RFC.el("button", "btn sec", x[0]); k.type = "button"; k.setAttribute("aria-label", "Descargar imagen: " + x[0]);
       k.addEventListener("click", function () { imagen(x[1]).catch(function () { RFC.toast("No se pudo armar la imagen."); }); }); b.appendChild(k);
     });
@@ -36,7 +36,7 @@ var Convocados = (function () {
       p.sup.forEach(function (n, i) { t(c, p.tit.length + i + 1 + "", x + 10, y, 38, "#e0b030"); t(c, nom(lista, n), x + 70, y, 42, "#ddd", "left", 600); y += 70; });
     }
   }
-  function escudo(c, x, y, s) { // escudo inventado de FC Mileistas: celeste y blanco
+  function escudo(c, x, y, s) { // escudo inventado de Fútbol Champán: celeste y blanco
     c.beginPath(); c.moveTo(x, y); c.lineTo(x + s, y); c.lineTo(x + s, y + s * 0.6); c.quadraticCurveTo(x + s, y + s * 0.9, x + s / 2, y + s); c.quadraticCurveTo(x, y + s * 0.9, x, y + s * 0.6); c.closePath();
     c.fillStyle = "#6cb4e4"; c.fill(); c.lineWidth = 6; c.strokeStyle = "#fff"; c.stroke();
     c.fillStyle = "#fff"; c.fillRect(x + s * 0.4, y + 8, s * 0.2, s * 0.8);
@@ -47,14 +47,14 @@ var Convocados = (function () {
       var cv = document.createElement("canvas"), c; cv.width = W; cv.height = H; c = cv.getContext("2d");
       c.fillStyle = "#111"; c.fillRect(0, 0, W, H); c.fillStyle = "#c8102e"; c.fillRect(0, 0, W, 14); c.fillRect(0, H - 14, W, 14);
       if (modo === "r") escudo(c, 40, 40, 130); else if (logo) c.drawImage(logo, 40, 40, 130, 130);
-      t(c, modo === "r" ? "FC MILEISTAS" : "RÚSTICO FC", 190, 78, 56, "#fff"); t(c, PROXIMO.cuando, 190, 135, 36, "#bbb", "left", 500);
+      t(c, modo === "r" ? "FÚTBOL CHAMPÁN" : "RÚSTICO FC", 190, 78, 56, "#fff"); t(c, PROXIMO.cuando, 190, 135, 36, "#bbb", "left", 500);
       t(c, PROXIMO.titulo, W / 2, 225, 46, "#fff", "center"); t(c, PROXIMO.lugar, W / 2, 268, 30, "#bbb", "center", 500);
       if (modo === "n") col(c, "Rústico FC", PROXIMO.nuestros, 60, "#c8102e", 960);
       else if (modo === "r") col(c, PROXIMO.rival, PROXIMO.suyos, 60, "#888", 960);
       else { col(c, "Rústico FC", PROXIMO.nuestros, 60, "#c8102e"); col(c, PROXIMO.rival, PROXIMO.suyos, 570, "#888"); }
       return new Promise(function (r) { cv.toBlob(r, "image/png"); });
     }).then(function (b) {
-      var f = new File([b], { n: "1-rustico.png", r: "2-mileistas.png", a: "3-los-dos.png" }[modo], { type: "image/png" });
+      var f = new File([b], { n: "1-rustico.png", r: "2-champan.png", a: "3-los-dos.png" }[modo], { type: "image/png" });
       if (navigator.canShare && navigator.canShare({ files: [f] })) return navigator.share({ files: [f], title: "Convocados" }).catch(function () {});
       var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = f.name; document.body.appendChild(a); a.click(); a.remove();
     });
