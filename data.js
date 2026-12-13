@@ -34,7 +34,7 @@ const PARTIDOS = [
 // Titulares = los primeros n; el resto son suplentes (los últimos que se anotaron). Borrar el objeto cuando pase el partido.
 const PROXIMO = {
   titulo: "Rústico FC vs Fútbol Champán", cuando: "Domingo 13/12 · 19:00", lugar: "Cancha Chañar · Fútbol 8", n: 8, rival: "Fútbol Champán",
-  nuestros: ["Elias", "Nico", "Barre", "Lucas", "Nacho", "Milei", "Julián", "Loto", "Yatra", "Facu"],
+  nuestros: ["Milei", "Elias", "Nico", "Barre", "Lucas", "Nacho", "Julián", "Loto", "Yatra", "Facu"],
   suyos: ["Puma", "Javi", "Nacho", "Gonzalo", "Claudio", "Iaio", "Homero", "Eros"],
-  arquero: { nuestros: "", suyos: "Puma" }, // nombre del arquero de cada lado ("" = sin marcar)
+  arquero: { nuestros: "Milei", suyos: "Puma" }, // nombre del arquero de cada lado ("" = sin marcar)
 };
