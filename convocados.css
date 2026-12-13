@@ -11,3 +11,4 @@
 .cv-lista li{padding:3px 0;font-weight:600}
 .cv-lista li::marker{color:var(--red);font-weight:800}
 .cv-sup li{color:#ddd}.cv-sup li::marker{color:var(--gold)}
+.cv-btns{display:flex;gap:8px;flex-wrap:wrap}.cv-btns .btn{padding:0 16px}
