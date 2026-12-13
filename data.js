@@ -39,8 +39,8 @@ const PROXIMO = {
   arquero: { nuestros: "Milei", suyos: "Puma" }, // nombre del arquero de cada lado ("" = sin marcar)
   // Cancha (vista vertical): x e y de 0 a 1, y=0 arco de arriba, y=1 arco de abajo. Se agrega {n, x, y} por jugador; vacío = no se dibuja.
   cancha: {
-    suyos: [{ n: "Puma", x: .5, y: .93 }, { n: "Homero", x: .5, y: .83 }, { n: "Gonzalo", x: .2, y: .73 }, { n: "Nacho", x: .5, y: .73 }, { n: "Nahuel", x: .8, y: .73 },
-      { n: "Iaio", x: .2, y: .62 }, { n: "Javi", x: .5, y: .62 }, { n: "Claudio", x: .8, y: .62 }],
+    suyos: [{ n: "Puma", x: .5, y: .93 }, { n: "Homero", x: .5, y: .62 }, { n: "Gonzalo", x: .2, y: .73 }, { n: "Nacho", x: .5, y: .73 }, { n: "Nahuel", x: .8, y: .73 },
+      { n: "Iaio", x: .2, y: .83 }, { n: "Javi", x: .5, y: .83 }, { n: "Claudio", x: .8, y: .83 }],
     nuestros: [],
   },
 };
