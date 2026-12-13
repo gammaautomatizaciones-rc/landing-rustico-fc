@@ -18,9 +18,9 @@ var Convocados = (function () {
   function tarjeta() {
     if (typeof PROXIMO === "undefined") return null;
     var box = RFC.el("section", "cv"), g = RFC.el("div", "cv-grid"), b = RFC.el("div", "cv-btns");
-    [["Rústico", "n"], ["Champán", "r"], ["Los dos", "a"]].forEach(function (x) {
+    [["Rústico", "n"], ["Champán", "r"], ["Los dos", "a"], ["Cancha", "c"]].forEach(function (x) {
       var k = RFC.el("button", "btn sec", x[0]); k.type = "button"; k.setAttribute("aria-label", "Descargar imagen: " + x[0]);
-      k.addEventListener("click", function () { imagen(x[1]).catch(function () { RFC.toast("No se pudo armar la imagen."); }); }); b.appendChild(k);
+      k.addEventListener("click", function () { (x[1] === "c" ? CampoPartido.imagen() : imagen(x[1])).catch(function () { RFC.toast("No se pudo armar la imagen."); }); }); b.appendChild(k);
     });
     g.append(equipo("Rústico FC", PROXIMO.nuestros, "cv-n"), equipo(PROXIMO.rival, PROXIMO.suyos, "cv-r"));
     box.append(RFC.el("h2", "tit", "Próximo partido"), RFC.el("p", "cv-cuando", PROXIMO.cuando), RFC.el("p", "sub", PROXIMO.lugar), g, RFC.el("p", "sub", "Descargar imagen:"), b);
@@ -54,10 +54,13 @@ var Convocados = (function () {
       else { col(c, "Rústico FC", PROXIMO.nuestros, 60, "#c8102e"); col(c, PROXIMO.rival, PROXIMO.suyos, 570, "#888"); }
       return new Promise(function (r) { cv.toBlob(r, "image/png"); });
     }).then(function (b) {
-      var f = new File([b], { n: "1-rustico.png", r: "2-champan.png", a: "3-los-dos.png" }[modo], { type: "image/png" });
-      if (navigator.canShare && navigator.canShare({ files: [f] })) return navigator.share({ files: [f], title: "Convocados" }).catch(function () {});
-      var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = f.name; document.body.appendChild(a); a.click(); a.remove();
+      return entregar(b, { n: "1-rustico.png", r: "2-champan.png", a: "3-los-dos.png" }[modo]);
     });
   }
-  return { tarjeta: tarjeta };
+  function entregar(b, nombre) { // comparte (celular) o descarga el PNG
+    var f = new File([b], nombre, { type: "image/png" });
+    if (navigator.canShare && navigator.canShare({ files: [f] })) return navigator.share({ files: [f], title: "Convocados" }).catch(function () {});
+    var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = nombre; document.body.appendChild(a); a.click(); a.remove();
+  }
+  return { tarjeta: tarjeta, entregar: entregar };
 })();
