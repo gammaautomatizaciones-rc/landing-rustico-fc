@@ -35,5 +35,6 @@ const PARTIDOS = [
 const PROXIMO = {
   titulo: "Rústico FC vs FC Mileistas", cuando: "Domingo 13/12 · 19:00", lugar: "Cancha Chañar · Fútbol 8", n: 8, rival: "FC Mileistas",
   nuestros: ["Elias", "Nico", "Barre", "Lucas", "Nacho", "Milei", "Julián", "Loto", "Yatra", "Facu"],
-  suyos: ["Javi", "Puma", "Nacho", "Gonzalo", "Claudio", "Iaio", "Homero", "Eros"],
+  suyos: ["Puma", "Javi", "Nacho", "Gonzalo", "Claudio", "Iaio", "Homero", "Eros"],
+  arquero: { nuestros: "", suyos: "Puma" }, // nombre del arquero de cada lado ("" = sin marcar)
 };
