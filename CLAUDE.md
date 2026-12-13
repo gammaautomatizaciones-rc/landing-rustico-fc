@@ -46,3 +46,6 @@ Layout en compacto.css (carga despues de sidebar.css). Equipos: celular = botone
 - Nomina por partido en D1 (esultados.nomina, JSON slug->equipo) y al cerrar Equipos (einiciar) se guarda la formacion en partido_proximo.ult; si coincide con los equipos del partido, 
 omina.js la precarga. Planilla: chips 1-10 + ,5, solo los de la nomina; sacar a alguien borra su puntaje (aviso antes).
 - Rollback: Worker 5a7ee659 -> b704bd32; front: revertir commits ba78de5 y el siguiente.
+
+## Convocados del proximo partido (13/12/2026)
+- Solo datos: const PROXIMO en data.js (titulo, cuando, lugar, n titulares, nuestros, suyos; los que pasan de n son suplentes). Lo muestra convocados.js (+ convocados.css) arriba de Partidos y en la tarjeta Proximo partido de Inicio; boton Descargar imagen (PNG 1080x1350). Worker sin cambios (f72ba0cd... actual 5a7ee659). Para quitarlo: borrar el bloque PROXIMO de data.js. Rollback: git revert e1730af.
