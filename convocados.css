@@ -1,0 +1,13 @@
+/* Convocados del próximo partido (Partidos): dos columnas simples, nuestro equipo y el rival. */
+.cv{margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.cv-cuando{font-size:1.2rem;font-weight:800;color:var(--gold);margin-bottom:2px}
+.cv .sub{margin-bottom:12px}
+.cv-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.cv-eq{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);border-radius:14px;padding:12px}
+.cv-r{border-top-color:#888}
+.cv-eq h3{font-size:1rem;font-weight:800;margin-bottom:8px}
+.cv-eq h4{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--gold);margin:12px 0 6px}
+.cv-lista{padding-left:22px}
+.cv-lista li{padding:3px 0;font-weight:600}
+.cv-lista li::marker{color:var(--red);font-weight:800}
+.cv-sup li{color:#ddd}.cv-sup li::marker{color:var(--gold)}

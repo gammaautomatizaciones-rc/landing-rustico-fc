@@ -29,3 +29,11 @@ const PARTIDOS = [
   { rival: "Joel", nosotros: 20, rivalGoles: 0 },
   { rival: "Nottingham", nosotros: 9, rivalGoles: 0 },
 ];
+
+// Próximo partido (solo datos): nombres tal cual los pasó el capitán, en orden de anotación.
+// Titulares = los primeros n; el resto son suplentes (los últimos que se anotaron). Borrar el objeto cuando pase el partido.
+const PROXIMO = {
+  titulo: "Rústico FC vs FC Mileistas", cuando: "Domingo 13/12 · 19:00", lugar: "Cancha Chañar · Fútbol 8", n: 8, rival: "FC Mileistas",
+  nuestros: ["Elias", "Nico", "Barre", "Lucas", "Nacho", "Milei", "Julián", "Loto", "Yatra", "Facu"],
+  suyos: ["Javi", "Puma", "Nacho", "Gonzalo", "Claudio", "Iaio", "Homero", "Eros"],
+};

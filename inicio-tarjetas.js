@@ -8,6 +8,11 @@ Partidos.record = function () {
 var Inicio = {
   ir: function (c, h) { c.addEventListener("click", function (e) { if (!e.target.closest(".mini-b")) location.hash = h; }); return c; },
   proximo: function (j) {
+    if (typeof PROXIMO !== "undefined") { // partido ya cargado con convocados: la tarjeta lleva a Partidos
+      var q = RFC.el("button", "card tarj"); q.type = "button";
+      q.append(RFC.el("span", "t", "Próximo partido"), RFC.el("strong", null, PROXIMO.titulo), RFC.el("span", "t", PROXIMO.cuando + " · " + PROXIMO.lugar), RFC.el("span", "anot", "Ver convocados"));
+      return this.ir(q, "#/partidos");
+    }
     var p = j.partido, n = j.anotados.length, tot = j.tope * 2, c = RFC.el("button", "card tarj");
     c.type = "button";
     var ult = n ? j.anotados[n - 1].nick : null;

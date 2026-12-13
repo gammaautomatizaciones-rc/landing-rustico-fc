@@ -29,7 +29,8 @@ Views.partidos = {
       var d = RFC.el("div", "stat"); d.append(RFC.el("b", null, s[1]), RFC.el("span", null, s[0])); res.appendChild(d);
     });
     Partidos.lista.forEach(function (x, i) { var c = Partidos.tarjeta(x, hecho); c.style.animationDelay = i * 50 + "ms"; lista.appendChild(c); });
-    box.replaceChildren(RFC.el("h2", "tit", "Historial de partidos"));
+    var cv = Convocados.tarjeta(); box.replaceChildren.apply(box, cv ? [cv] : []);
+    box.appendChild(RFC.el("h2", "tit", "Historial de partidos"));
     if (Stats.edita()) { var b = RFC.el("button", "btn", "Cargar resultado"); b.type = "button"; b.addEventListener("click", function () { PartidosAdmin.abrir(null, hecho); }); box.appendChild(b); }
     box.append(res, lista);
   },

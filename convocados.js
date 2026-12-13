@@ -1,0 +1,51 @@
+// Convocados del próximo partido: tarjeta simple (nuestro equipo + rival, con suplentes) y la misma lista como imagen para el grupo. Datos: PROXIMO (data.js).
+var Convocados = (function () {
+  var W = 1080, H = 1350;
+  function partes(l) { return { tit: l.slice(0, PROXIMO.n), sup: l.slice(PROXIMO.n) }; }
+  function equipo(nombre, lista, clase) {
+    var p = partes(lista), c = RFC.el("section", "cv-eq " + clase), ol = RFC.el("ol", "cv-lista");
+    c.appendChild(RFC.el("h3", null, nombre));
+    p.tit.forEach(function (n) { ol.appendChild(RFC.el("li", null, n)); });
+    c.appendChild(ol);
+    if (p.sup.length) {
+      var us = RFC.el("ol", "cv-lista cv-sup"); us.start = p.tit.length + 1;
+      p.sup.forEach(function (n) { us.appendChild(RFC.el("li", null, n)); });
+      c.append(RFC.el("h4", null, "Suplentes"), us);
+    }
+    return c;
+  }
+  function tarjeta() {
+    if (typeof PROXIMO === "undefined") return null;
+    var box = RFC.el("section", "cv"), g = RFC.el("div", "cv-grid"), b = RFC.el("button", "btn sec", "Descargar imagen");
+    b.type = "button"; b.addEventListener("click", function () { imagen().catch(function () { RFC.toast("No se pudo armar la imagen."); }); });
+    g.append(equipo("Rústico FC", PROXIMO.nuestros, "cv-n"), equipo(PROXIMO.rival, PROXIMO.suyos, "cv-r"));
+    box.append(RFC.el("h2", "tit", "Próximo partido"), RFC.el("p", "cv-cuando", PROXIMO.cuando), RFC.el("p", "sub", PROXIMO.lugar), g, b);
+    return box;
+  }
+  function t(c, s, x, y, px, col, al, peso) { c.font = (peso || 700) + " " + px + "px sans-serif"; c.fillStyle = col; c.textAlign = al || "left"; c.textBaseline = "middle"; c.fillText(s, x, y); }
+  function col(c, nombre, lista, x, color) {
+    var p = partes(lista), y = 400;
+    c.fillStyle = color; c.fillRect(x, 300, 450, 6); t(c, nombre, x, 345, 44, "#fff");
+    p.tit.forEach(function (n, i) { t(c, i + 1 + "", x + 10, y, 40, color); t(c, n, x + 70, y, 44, "#fff"); y += 74; });
+    if (p.sup.length) {
+      y += 24; t(c, "SUPLENTES", x, y, 32, "#e0b030"); y += 62;
+      p.sup.forEach(function (n, i) { t(c, p.tit.length + i + 1 + "", x + 10, y, 38, "#e0b030"); t(c, n, x + 70, y, 42, "#ddd", "left", 600); y += 70; });
+    }
+  }
+  function imagen() {
+    return new Promise(function (ok) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = function () { ok(null); }; i.src = "img/logo.png"; }).then(function (logo) {
+      var cv = document.createElement("canvas"), c; cv.width = W; cv.height = H; c = cv.getContext("2d");
+      c.fillStyle = "#111"; c.fillRect(0, 0, W, H); c.fillStyle = "#c8102e"; c.fillRect(0, 0, W, 14); c.fillRect(0, H - 14, W, 14);
+      if (logo) c.drawImage(logo, 40, 40, 130, 130);
+      t(c, "RÚSTICO FC", 190, 78, 56, "#fff"); t(c, PROXIMO.cuando, 190, 135, 36, "#bbb", "left", 500);
+      t(c, PROXIMO.titulo, W / 2, 225, 46, "#fff", "center"); t(c, PROXIMO.lugar, W / 2, 268, 30, "#bbb", "center", 500);
+      col(c, "Rústico FC", PROXIMO.nuestros, 60, "#c8102e"); col(c, PROXIMO.rival, PROXIMO.suyos, 570, "#888");
+      return new Promise(function (r) { cv.toBlob(r, "image/png"); });
+    }).then(function (b) {
+      var f = new File([b], "convocados-rustico-fc.png", { type: "image/png" });
+      if (navigator.canShare && navigator.canShare({ files: [f] })) return navigator.share({ files: [f], title: "Convocados" }).catch(function () {});
+      var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = f.name; document.body.appendChild(a); a.click(); a.remove();
+    });
+  }
+  return { tarjeta: tarjeta };
+})();
