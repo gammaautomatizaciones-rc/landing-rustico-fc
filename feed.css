@@ -4,7 +4,8 @@
 .who-n{display:inline-flex;align-items:center;gap:6px}
 .badge{background:var(--gold);color:#111;font-size:.68rem;font-weight:800;padding:1px 7px;border-radius:99px;text-transform:uppercase}
 .t{color:var(--mute);font-size:.85rem}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;animation:entra .35s var(--ease) both}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;transition:border-color .2s;animation:entra .35s var(--ease) both}
+@media (hover:hover){.card:hover{border-color:#333}}
 .cab-card{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .quien{display:flex;flex-direction:column;line-height:1.25}
 .txt{font-size:1rem;overflow-wrap:anywhere;white-space:pre-wrap;margin-bottom:8px}
@@ -13,7 +14,8 @@
 .fotoc-img img{width:100%;max-height:420px;object-fit:cover}
 .acc{display:flex;gap:4px}
 .reacc{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
-.rx{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;background:var(--card2);border:1px solid var(--line);border-radius:99px;font-size:.9rem;font-weight:600;transition:background .15s,border-color .15s}
+.rx{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;background:var(--card2);border:1px solid var(--line);border-radius:99px;font-size:.9rem;font-weight:600;transition:background .15s,border-color .15s,transform .15s}
+.rx:active{transform:scale(.95)}
 .rx.on{background:#3a0f17;border-color:var(--red)}
 .rx.pop .emo{animation:pop .35s var(--ease)}
 .emo{font-size:1.15rem}
@@ -34,7 +36,8 @@
 .stat b{display:block;font-size:1.5rem;font-weight:900}
 .stat span{color:var(--mute);font-size:.78rem;font-weight:600}
 .grid-j{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.jcard{display:flex;flex-direction:column;gap:2px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;animation:entra .35s var(--ease) both;transition:transform .15s}
+.jcard{display:flex;flex-direction:column;gap:2px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;animation:entra .35s var(--ease) both;transition:transform .15s,border-color .2s}
+@media (hover:hover){.jcard:hover{border-color:#3a3a3a}}
 .jcard:active{transform:scale(.97)}
 .jfoto{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--card2);display:grid;place-items:center;margin-bottom:6px}
 .jfoto img{width:100%;height:100%;object-fit:cover}

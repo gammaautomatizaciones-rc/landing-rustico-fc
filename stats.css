@@ -16,6 +16,8 @@
 .pl-c,.pl-chip{min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--txt);font-size:1rem;font-weight:800}
 .pl-c.on,.pl-chip.on{background:var(--red);border-color:var(--red);color:#fff}
 .pl-c:disabled{opacity:.35}
+.pl-c,.pl-chip{transition:transform .15s var(--ease),background .15s,border-color .15s}
+.pl-c:active,.pl-chip:active{transform:scale(.94)}
 .pl-chips{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .pl-chip{min-height:48px;padding:0 8px}
 .pl-acc{display:flex;gap:8px}

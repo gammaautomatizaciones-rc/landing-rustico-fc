@@ -23,15 +23,16 @@ button{cursor:pointer}
 .mini-tit{font-size:.85rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:20px 0 10px}
 .sub{color:var(--mute);margin-bottom:14px}
 .vacio{color:var(--mute);text-align:center;padding:28px 12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:var(--red);color:#fff;font-weight:700;border:0;border-radius:12px;padding:0 24px;transition:transform .15s var(--ease),background .15s}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:var(--red);color:#fff;font-weight:700;border:0;border-radius:12px;padding:0 24px;transition:transform .15s var(--ease),background .15s,filter .15s}
 .btn:active{transform:scale(.97)}
 .btn:disabled{opacity:.6}
+@media (hover:hover){.btn:not(:disabled):hover{filter:brightness(1.12)}}
 .link{background:none;border:0;color:var(--mute);font-weight:600;font-size:.9rem;min-height:44px;padding:0 10px}
 .link:hover{color:var(--txt)}
 .err{color:#ff6b7f;font-size:.9rem;min-height:1.2em}
 .aviso{text-align:center;padding:24px 12px;color:var(--mute)}
 .aviso .btn{margin-top:12px}
-.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);max-width:min(440px,92vw);background:#fff;color:#111;font-weight:600;padding:12px 18px;border-radius:12px;z-index:60;animation:entra .2s var(--ease)}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);max-width:min(440px,92vw);background:#fff;color:#111;font-weight:600;padding:12px 18px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.45);z-index:60;animation:entra .2s var(--ease)}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 @keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.25)}100%{transform:scale(1)}}

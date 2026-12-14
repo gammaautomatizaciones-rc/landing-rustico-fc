@@ -20,6 +20,8 @@
 .eq-adm{display:flex;gap:4px;margin-left:auto}
 .mini-b{min-height:44px;min-width:44px;border:0;border-radius:10px;background:var(--card2);color:#fff;font-size:.95rem;font-weight:700}
 .mini-b.rojo{color:#ff6b7f}
+.mini-b{transition:transform .15s var(--ease),background .15s}
+.mini-b:active{transform:scale(.95)}
 .mini-b.ancho{width:100%}.conf{margin-top:12px}
 .conf h3{font-size:1.1rem}
 .ayuda-inst{padding:8px 4px;font-size:1.05rem;line-height:1.5}
